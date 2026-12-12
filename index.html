@@ -127,22 +127,11 @@ body{position:relative}
 .hl::after{content:"";position:absolute;left:-4%;right:-4%;bottom:8%;height:32%;background:#dff35e;z-index:-1;border-radius:6px;transform:rotate(-1.5deg) scaleX(0);transform-origin:right;animation:mark .9s .7s cubic-bezier(.16,1,.3,1) forwards}
 [dir=ltr] .hl::after{transform-origin:left}
 @keyframes mark{to{transform:rotate(-1.5deg) scaleX(1)}}
-.flow{max-width:1160px;margin:80px auto 0;padding:0 20px}
-.flk{display:block;font:700 clamp(30px,4vw,44px)/1.1 'Markazi Text',serif;margin-bottom:22px}
-.fl{display:flex;align-items:stretch;gap:0}
-.st{flex:1;min-width:0;border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 40px -24px rgba(30,51,40,.45);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-.st:hover{transform:translateY(-8px) rotate(-1.5deg)}
-.st small{font:11px 'JetBrains Mono',monospace;opacity:.7}
-.st b{font:700 26px/1.2 'Markazi Text',serif}
-.st span{font-size:13px;line-height:1.6}
-.s0{background:var(--cream)}.s1{background:var(--lav)}.s2{background:var(--lime)}.s3{background:var(--ink);color:#f7f5ee}
-.ar{flex:0 0 44px;align-self:center;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);position:relative}
-.ar::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#c4553a;animation:run 2.4s linear infinite}
-[dir=ltr] .ar::after{left:0}[dir=rtl] .ar::after{right:0}
-@keyframes run{to{transform:translateX(34px)}}
-[dir=rtl] .ar::after{animation-name:runr}
-@keyframes runr{to{transform:translateX(-34px)}}
-@media (max-width:720px){.fl{flex-direction:column}.ar{flex:0 0 34px;width:2px;height:34px;align-self:center;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 12px)}.ar::after{left:-4px!important;right:auto!important;top:0;animation-name:rund!important}@keyframes rund{to{transform:translateY(24px)}}}
+.play{position:relative;max-width:1160px;height:340px;margin:70px auto 0;border-radius:36px;background:var(--cream);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y}
+#pg{display:block;width:100%;height:100%;cursor:grab}
+#pg.grab{cursor:grabbing}
+.phint{position:absolute;top:18px;inset-inline-start:22px;font:700 22px 'Markazi Text',serif;color:var(--muted);pointer-events:none}
+@media (max-width:720px){.play{margin:50px 14px 0;height:300px;border-radius:28px}}
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 @media (max-width:720px){#work{margin-top:34px}}
@@ -168,7 +157,7 @@ body{position:relative}
 <div class="stage" id="stage" role="region" aria-roledescription="carousel"></div>
 <p class="hint mono" data-t="hint"></p>
 </div>
-<div class="flow rv" id="flow"></div>
+<div class="play" id="play"><canvas id="pg" aria-hidden="true"></canvas><span class="phint" data-t="playH"></span></div>
 <section id="about" class="rv">
 <div class="kicker"><span class="mono" dir="ltr">01 — ABOUT</span><i></i></div>
 <div class="about">
@@ -202,14 +191,14 @@ body{position:relative}
 <div id="curtain" aria-hidden="true"></div>
 <script>
 (function(){
-var T={ar:{short:'وهج',name:['وهج','الكبيري'],m1:'المشاريع',m2:'عني',m3:'الأبحاث',m4:'تواصل',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية بشركة آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحلّل بيانات الموارد البشرية وأؤتمت عملياتها اليومية، لتصير الأرقام أوضح والقرارات أسرع.',hint:'اسحب لتدوير المشاريع · اضغط لفتح المشروع',aboutH:'خبرة تشغيلية بعين تحليلية',aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',s1:'موظف في مسيّر الرواتب',s2:'أسرع بعد أتمتة إدخال الإضافي',s3:'أبحاث محكّمة منشورة',s4:'سنوات في عمليات الموارد البشرية',resH:'أبحاثي',contactH:'لنتحدث',giant:'وهج الكبيري',
+var T={ar:{short:'وهج',name:['وهج','الكبيري'],m1:'المشاريع',m2:'عني',m3:'الأبحاث',m4:'تواصل',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية بشركة آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحلّل بيانات الموارد البشرية وأؤتمت عملياتها اليومية، لتصبح الأرقام أوضح والقرارات أسرع.',hint:'اسحب لتدوير المشاريع · اضغط لفتح المشروع',aboutH:'خبرة تشغيلية بعين تحليلية',aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',s1:'موظف في مسيّر الرواتب',s2:'أسرع بعد أتمتة إدخال الإضافي',s3:'أبحاث محكّمة منشورة',s4:'سنوات في عمليات الموارد البشرية',resH:'أبحاثي',contactH:'لنتحدث',giant:'وهج الكبيري',
 exp:[['أخصائية عمليات موارد بشرية','شركة آل طاوي للتشييد والبناء','2023 — NOW'],['ماجستير علوم وهندسة الحاسب','جامعة جدة','2025'],['بكالوريوس علوم الحاسب','جامعة بيشة','2019']],
 lead1:'الباحثة الأولى',co:'باحثة مشاركة',papers:['التنبؤ بعدد الأعطال في البرمجيات بالتعلّم العميق','نموذج تنبؤي لنظام توصية سياحي ذكي','التنبؤ بانتشار الأخبار الزائفة العربية','تطبيق لاستخلاص بيانات المجلات العلمية'],
-p:['لوحة معلومات القوى العاملة','لوحة مبيعات متجر Olist','تحليل دوران الموظفين','تحليل عدالة الرواتب','أتمتة إدخال الإضافي'],pc:['القوى العاملة','مبيعات Olist','دوران الموظفين','عدالة الرواتب','أتمتة الإضافي'],avail:'متاحة للفرص الجديدة',flowH:'كيف أشتغل',flow:[['البيانات الخام','كشوف، أنظمة، ملفات Excel'],['التنظيف والتحليل','Python · Power Query'],['لوحات ومؤشرات','Power BI · DAX'],['الأتمتة','تطبيقات توفّر الوقت والجهد']],sheet:'كشف'},
+p:['لوحة معلومات القوى العاملة','لوحة مبيعات متجر Olist','تحليل دوران الموظفين','تحليل عدالة الرواتب','أتمتة إدخال الإضافي'],pc:['القوى العاملة','مبيعات Olist','دوران الموظفين','عدالة الرواتب','أتمتة الإضافي'],avail:'متاحة للفرص الجديدة',playH:'اسحب الكرات وارمها ✦',sheet:'كشف'},
 en:{short:'Wahaj',name:['Wahaj','Alkebiri'],m1:'Projects',m2:'About',m3:'Research',m4:'Contact',cv:'Résumé',role:'HR Operations Specialist at Al-Tawi Construction Company<br>MSc Computer Science &amp; Engineering · University of Jeddah',lead:'I analyse HR data and automate everyday HR processes — so the numbers are clearer and decisions come faster.',hint:'Drag to spin the projects · tap to open one',aboutH:'Operational HR, analytical eye',aboutP:'HR Operations Specialist with three years of experience. I manage payroll for 1,600+ employees and build Power BI dashboards and Python analyses that turn HR data into decision-ready indicators.',s1:'employees on payroll',s2:'faster overtime processing after automation',s3:'peer-reviewed papers',s4:'years in HR operations',resH:'Research',contactH:"Let's talk",giant:'Wahaj Alkebiri',
 exp:[['HR Operations Specialist','Al-Tawi Construction Company','2023 — NOW'],['MSc Computer Science & Engineering','University of Jeddah','2025'],['BSc Computer Science','University of Bisha','2019']],
 lead1:'First author',co:'Co-author',papers:['Predicting the Number of Software Faults using Deep Learning','Machine Learning Predictive Model for an Intelligent Tourism Recommendation System','Multi-scale Machine Learning Prediction of the Spread of Arabic Online Fake News','Web Scraper Application for Extracting Scientific Journals Data'],
-p:['HR Workforce Dashboard','Olist Sales Dashboard','Employee Turnover Analysis','Pay Equity Analysis','Overtime Entry Automation'],pc:['Workforce','Olist Sales','Turnover','Pay Equity','Overtime Automation'],avail:'Open to new opportunities',flowH:'How I work',flow:[['Raw data','Sheets, systems, Excel files'],['Clean & analyse','Python · Power Query'],['Dashboards & KPIs','Power BI · DAX'],['Automate','Apps that save time and effort']],sheet:'Sheet'}};
+p:['HR Workforce Dashboard','Olist Sales Dashboard','Employee Turnover Analysis','Pay Equity Analysis','Overtime Entry Automation'],pc:['Workforce','Olist Sales','Turnover','Pay Equity','Overtime Automation'],avail:'Open to new opportunities',playH:'Play with the balls ✦ drag and throw them',sheet:'Sheet'}};
 var SUN='<svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><g class="rays"><line x1="81.7" y1="56.2" x2="111.2" y2="51.0"/><line x1="79.1" y1="49.0" x2="94.6" y2="40.0"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60.0" y1="38.0" x2="60.0" y2="8.0"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49.0" x2="25.4" y2="40.0"/><line x1="38.3" y1="56.2" x2="8.8" y2="51.0"/></g><path d="M44 60a16 16 0 0 1 32 0"/></svg>';
 var HREF=['workforce-dashboard.html','olist-sales.html','altawi-turnover.html','pay-equity.html','overtime-agent.html'];
 var R1=[['workforce-p1.png',0],['olist-dashboard.png',1],['turnover-p1.png',2],['pay-equity-p1.png',3],['',4],['workforce-p2.png',0],['olist-filtered.png',1],['turnover-p2.png',2],['pay-equity-p2.png',3],['workforce-p3.png',0]];
@@ -249,7 +238,6 @@ if(!reduce)setInterval(function(){blob.classList.add('blink');setTimeout(functio
 function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(lang==='ar'?'وهج الكبيري':'Wahaj Alkebiri')+' | HR Data Analyst';
 document.querySelectorAll('[data-t]').forEach(function(el){el.innerHTML=t[el.getAttribute('data-t')]});
 document.getElementById('name').innerHTML='<span class="w1">'+SUN+t.name[0]+'</span> <span class="hl">'+t.name[1]+'</span>';
-document.getElementById('flow').innerHTML='<span class="flk">'+esc(t.flowH)+'</span><div class="fl">'+t.flow.map(function(f,i){return '<div class="st s'+i+'"><small dir="ltr">0'+(i+1)+'</small><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('<i class="ar" aria-hidden="true"></i>')+'</div>';
 document.getElementById('giant').textContent=t.giant;
 var L=document.getElementById('lang');L.textContent=lang==='ar'?'EN':'ع';L.setAttribute('aria-label',lang==='ar'?'English':'العربية');
 document.getElementById('exp').innerHTML=t.exp.map(function(r){return '<div class="row"><strong>'+esc(r[0])+'<small>'+esc(r[1])+'</small></strong><em>'+r[2]+'</em></div>'}).join('');
@@ -258,6 +246,33 @@ label()}
 document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lang',lang)}catch(e){}render()});
 var rw=innerWidth;addEventListener('resize',function(){if((innerWidth<720)!==(rw<720)){rw=innerWidth;build()}});
 build();render();requestAnimationFrame(tick);
+/* playground */
+(function(){var cv=document.getElementById('pg'),box=document.getElementById('play'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=0,H=0,balls=[],drag=null,started=false,last=0;
+var COLS=['#dff35e','#c4b5f4','#f4a285','#1e3328','#dff35e','#c4b5f4','#f4a285','#e8896b','#cbd8b5'];
+function size(){W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function make(){balls=[];var n=W<500?11:16;for(var i=0;i<n;i++){var r=(W<500?22:28)+Math.random()*(W<500?18:26);balls.push({x:r+Math.random()*(W-2*r),y:-r-Math.random()*400,vx:(Math.random()-.5)*2,vy:0,r:r,c:COLS[i%COLS.length],sun:i===3,eyes:i===2})}}
+function sunDraw(b){cx.save();cx.translate(b.x,b.y+b.r*.18);cx.strokeStyle='#dff35e';cx.lineWidth=b.r*.09;cx.lineCap='round';for(var a=10;a<=170;a+=20){var t=a*Math.PI/180,k=(a/20|0)%2?.5:.75;cx.beginPath();cx.moveTo(Math.cos(t)*b.r*.25,-Math.sin(t)*b.r*.25);cx.lineTo(Math.cos(t)*b.r*k,-Math.sin(t)*b.r*k);cx.stroke()}cx.beginPath();cx.arc(0,0,b.r*.16,Math.PI,0);cx.stroke();cx.restore()}
+function eyes(b){var px=(mx-b.x),py=(my-b.y),d=Math.hypot(px,py)||1,ox=px/d*b.r*.08,oy=py/d*b.r*.08;[-1,1].forEach(function(s){cx.fillStyle='#fff';cx.beginPath();cx.ellipse(b.x+s*b.r*.28,b.y-b.r*.05,b.r*.2,b.r*.15,0,0,7);cx.fill();cx.fillStyle='#1b1b1b';cx.beginPath();cx.arc(b.x+s*b.r*.28+ox,b.y-b.r*.05+oy,b.r*.08,0,7);cx.fill()})}
+var mx=-999,my=-999;
+function step(){var g=.45;balls.forEach(function(b){if(b===drag)return;b.vy+=g;b.vx*=.995;b.x+=b.vx;b.y+=b.vy;
+if(b.y>H-b.r){b.y=H-b.r;b.vy*=-.55;b.vx*=.97}if(b.x<b.r){b.x=b.r;b.vx*=-.7}if(b.x>W-b.r){b.x=W-b.r;b.vx*=-.7}
+var dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy);if(!drag&&d<b.r+40&&d>0){b.vx+=dx/d*.9;b.vy+=dy/d*.9}});
+for(var k=0;k<3;k++)for(var i=0;i<balls.length;i++)for(var j=i+1;j<balls.length;j++){var a=balls[i],c=balls[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),m=a.r+c.r;if(d<m&&d>0){var nx=dx/d,ny=dy/d,o=(m-d)/2;
+if(a!==drag){a.x-=nx*o;a.y-=ny*o}if(c!==drag){c.x+=nx*o;c.y+=ny*o}var rv=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;if(rv<0){var imp=-rv*.8;if(a!==drag){a.vx-=imp*nx*.5;a.vy-=imp*ny*.5}if(c!==drag){c.vx+=imp*nx*.5;c.vy+=imp*ny*.5}}}}}
+function draw(){cx.clearRect(0,0,W,H);balls.forEach(function(b){cx.fillStyle='rgba(30,51,40,.12)';cx.beginPath();cx.ellipse(b.x,H-4,b.r*.8*(1-Math.min(1,(H-b.y)/600)),4,0,0,7);cx.fill();
+var gr=cx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);gr.addColorStop(0,'rgba(255,255,255,.45)');gr.addColorStop(.4,'rgba(255,255,255,0)');
+cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill();cx.fillStyle=gr;cx.fill();if(b.sun)sunDraw(b);if(b.eyes)eyes(b)})}
+function loop(){if(!reduce)step();draw();requestAnimationFrame(loop)}
+function pos(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointerdown',function(e){var p=pos(e);for(var i=balls.length-1;i>=0;i--){var b=balls[i];if(Math.hypot(b.x-p[0],b.y-p[1])<b.r){drag=b;b.vx=b.vy=0;cv.setPointerCapture(e.pointerId);cv.classList.add('grab');e.preventDefault();break}}});
+cv.addEventListener('pointermove',function(e){var p=pos(e);mx=p[0];my=p[1];if(drag){drag.vx=(p[0]-drag.x);drag.vy=(p[1]-drag.y);drag.x=p[0];drag.y=p[1]}});
+cv.addEventListener('pointerup',function(){if(drag){drag.vx=Math.max(-30,Math.min(30,drag.vx));drag.vy=Math.max(-30,Math.min(30,drag.vy))}drag=null;cv.classList.remove('grab')});
+cv.addEventListener('pointerleave',function(){mx=my=-999});
+size();make();if(reduce){balls.forEach(function(b){b.y=H-b.r-Math.random()*60})}
+var ob=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;requestAnimationFrame(loop)}},{threshold:.2});ob.observe(box);
+addEventListener('resize',function(){var ow=W;size();if(Math.abs(W-ow)>40)make()});
+})();
+
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
 </script>
