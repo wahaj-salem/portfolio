@@ -46,3 +46,5 @@ h1,h2,.tstep h3,.sub-h{font-family:'Markazi Text',serif}
 .thumbs button.on{border-color:#1f4e9c}
 :focus-visible{outline-color:#c0362c}
 a{color:#1f4e9c}
+#ringArc{stroke:#1f4e9c}
+.ring svg circle:first-child{stroke:rgba(20,33,61,.08)}

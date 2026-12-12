@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Equity Analysis — Wahaj Alkebiri</title>
+<meta name="description" content="A pay-equity analysis on synthetic data for 420 employees in Power BI: breaking the raw gap down into a job-distribution effect and an unexplained gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090F; --card:#12131C; --line:rgba(255,255,255,.09);
+  --text:#F3EFE8; --muted:#BDB6AB; --dim:#9A948A;
+  --coral:#FF5E3A; --coral2:#FF7A4D; --gold:#FFB547; --mint:#5EEAD4;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --mono:'Space Grotesk',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(255,94,58,.35);color:#fff}
+a{color:var(--gold)}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* background glows + cursor */
+.glow{position:fixed;pointer-events:none;z-index:0;border-radius:50%;animation:glow 6s ease-in-out infinite}
+.glow.a{top:-260px;right:8%;width:900px;height:700px;background:radial-gradient(ellipse,rgba(255,94,58,.26),transparent 62%)}
+.glow.b{top:45vh;left:-220px;width:700px;height:700px;background:radial-gradient(circle,rgba(94,234,212,.13),transparent 62%);animation-delay:-3s}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+.cursor{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,122,77,.20),rgba(255,181,71,.07) 35%,transparent 65%);opacity:0;transition:opacity .5s;will-change:transform}
+.cursor.on{opacity:1}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:28px 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-size:.88rem;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);transition:.3s var(--ease)}
+.pill:hover{border-color:rgba(255,181,71,.6);background:rgba(255,181,71,.08)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.24em;color:var(--dim)}
+
+/* hero */
+.hero{text-align:center;padding:70px 0 40px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.badge{font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;padding:8px 16px;border-radius:999px;background:rgba(255,94,58,.12);color:var(--gold);border:1px solid rgba(255,94,58,.35)}
+h1{font-size:clamp(2.8rem,8.4vw,5.8rem);line-height:1.12;font-weight:700;letter-spacing:-.02em;perspective:600px}
+.w{display:inline-block;opacity:0;transform-origin:bottom;animation:word .95s var(--ease) forwards}
+.w:nth-child(1){animation-delay:.05s}.w:nth-child(2){animation-delay:.18s}.w:nth-child(4){animation-delay:.31s}
+@keyframes word{from{opacity:0;transform:translateY(60%) rotateX(-70deg)}to{opacity:1;transform:none}}
+.grad{background:linear-gradient(90deg,var(--coral),var(--gold) 55%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:720px;font-size:clamp(1.02rem,2vw,1.2rem);font-weight:300;color:var(--muted)}
+.fade{opacity:0;animation:rise 1s var(--ease) .45s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+
+/* hero shot */
+.shot-wrap{perspective:1400px;margin-top:10px}
+.shot{transform:rotateX(28deg) scale(.86) translateY(40px);transform-origin:center top;transition:transform 1.2s var(--ease)}
+.shot.flat{transform:none}
+.tilt{border-radius:26px;padding:12px;background:linear-gradient(140deg,rgba(255,94,58,.55),rgba(255,255,255,.06) 40%,rgba(94,234,212,.4));
+  box-shadow:0 60px 140px -40px rgba(255,94,58,.45);transition:transform .25s ease-out,box-shadow .4s;transform-style:preserve-3d;will-change:transform}
+.tilt:hover{box-shadow:0 70px 150px -30px rgba(255,94,58,.6)}
+.zoom{display:block;position:relative;overflow:hidden;width:100%;padding:0;border:0;background:none;border-radius:16px;cursor:zoom-in}
+.zoom img{display:block;width:100%;border-radius:16px}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(120%);animation:sweep 3.4s ease-in-out 2s infinite}
+@keyframes sweep{from{transform:translateX(120%)}to{transform:translateX(-120%)}}
+
+/* sections */
+section{padding:110px 0 0}
+h2{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;line-height:1.2;margin-bottom:26px}
+.rv{opacity:0;transform:translateY(46px) scale(.98);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:16px}
+.tile{height:100%;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);transition:transform .25s ease-out,box-shadow .4s;transform-style:preserve-3d;will-change:transform}
+.tile:hover{box-shadow:0 40px 90px -30px rgba(255,94,58,.5)}
+.tile .k{font-size:.95rem;color:var(--muted)}
+.tile .v{font-family:var(--mono);font-weight:700;font-size:3.6rem;line-height:1}
+.tile .s{font-size:.82rem;color:var(--dim)}
+.t-sales{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#1A120F,#0F0C0B);border-color:rgba(255,94,58,.25)}
+.t-sales .v{font-size:clamp(3.6rem,7vw,6rem);color:var(--gold);margin-top:10px}
+.t-ring{grid-row:span 2;align-items:center;text-align:center;background:linear-gradient(180deg,#0D1A18,#0A0F0E);border-color:rgba(94,234,212,.25)}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:170px;height:170px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:2.8rem}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width 1.8s var(--ease)}
+.t-rep{grid-column:span 4;flex-direction:row;align-items:center;gap:36px;flex-wrap:wrap;background:linear-gradient(90deg,#1A0F12,#12131C 60%);border-color:rgba(255,94,58,.25)}
+.t-rep .v{font-size:4.4rem;color:var(--coral2)}
+.dots{flex:1 1 400px;display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:7px}
+.dots span{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);transform:scale(0);transition:transform .5s var(--ease)}
+.dots span.hot{background:var(--coral2);box-shadow:0 0 14px var(--coral)}
+.in .dots span{transform:scale(1)}
+.spark{width:100%;height:150px}
+.spark .ln{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s var(--ease) .3s}
+.in .spark .ln{stroke-dashoffset:0}
+.spark .pk{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .6s var(--ease) 2.4s}
+.in .spark .pk{transform:scale(1)}
+
+/* tour (sticky gallery) */
+.tour{display:flex;gap:44px;align-items:flex-start}
+.tour-text{flex:1 1 320px}
+.tstep{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.3;transform:translateX(-14px);transition:opacity .5s,transform .6s var(--ease)}
+.tstep.on{opacity:1;transform:none}
+.tstep .n{align-self:flex-start;font-family:var(--mono);font-size:.86rem;letter-spacing:.2em;color:var(--gold)}
+.tstep h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.3}
+.tstep p{font-size:1.06rem;font-weight:300;color:var(--muted)}
+.gbtn{align-self:flex-start;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,181,71,.4);background:rgba(255,181,71,.08);color:var(--gold);font-family:inherit;font-size:.9rem;cursor:pointer;transition:background .25s,transform .25s}
+.gbtn:hover{background:rgba(255,181,71,.18);transform:scale(1.05)}
+.tour-media{flex:1.4 1 480px;position:sticky;top:90px}
+.frame{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform;position:relative;border-radius:26px;padding:12px;background:linear-gradient(140deg,rgba(255,94,58,.45),rgba(255,255,255,.05) 45%,rgba(94,234,212,.35));box-shadow:0 50px 120px -40px rgba(255,94,58,.4)}
+.stage{position:relative;aspect-ratio:1300/715;border-radius:16px;overflow:hidden;background:#0F0F16}
+.gimg{position:absolute;inset:0;padding:0;border:0;background:none;cursor:zoom-in;opacity:0;transform:scale(.94);filter:blur(10px);pointer-events:none;
+  transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s}
+.gimg.past{transform:scale(1.08)}
+.gimg.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.gimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(255,94,58,.9);color:#fff;font-size:1.6rem;box-shadow:0 0 0 12px rgba(255,94,58,.2)}
+.gfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 6px 2px;font-family:var(--mono);font-size:.88rem}
+.gfoot .bar{flex:0 0 55%;height:4px}
+.gfoot .bar i{transition:width .6s var(--ease)}
+
+/* steps / problems / summary */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{padding:26px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:10px;transition:background .35s,border-color .35s,transform .35s var(--ease)}
+.step:hover{background:rgba(255,181,71,.07);border-color:rgba(255,181,71,.5);transform:translateY(-6px)}
+.step .n{font-family:var(--mono);font-weight:700;font-size:2.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.step h4{font-size:1.12rem;font-weight:600}
+.step p{font-size:.95rem;font-weight:300;color:var(--muted)}
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pcard{position:relative;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s ease-out,box-shadow .4s;transform-style:preserve-3d}
+.pcard:hover{box-shadow:0 40px 90px -30px rgba(94,234,212,.35)}
+.pcard .tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;color:var(--mint)}
+.pcard h4{font-size:1.15rem;font-weight:700;margin:10px 0}
+.pcard p{font-size:.96rem;font-weight:300;color:var(--muted)}
+.pcard code{font-family:var(--mono);font-size:.88em;color:var(--gold)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.scard{padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;gap:20px;align-items:flex-start;transition:border-color .35s,transform .35s var(--ease)}
+.scard:hover{border-color:rgba(255,181,71,.45);transform:translateY(-4px)}
+.scard .big{flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:1.7rem;color:var(--gold);direction:ltr;min-width:96px;text-align:center;line-height:1.3}
+.scard p{font-size:.97rem;font-weight:300;color:var(--muted)}
+.scard strong{color:var(--text);font-weight:600}
+.scard.wide{grid-column:1/-1}
+.recs{list-style:none;display:grid;gap:10px;margin-top:14px}
+.recs li{padding:12px 16px;border-radius:14px;background:rgba(255,181,71,.06);border:1px solid rgba(255,181,71,.18);font-size:.95rem;color:var(--muted)}
+.recs b{color:var(--gold);font-weight:600}
+
+/* marquee */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-top:110px}
+.marq div{display:flex;gap:60px;width:max-content;font-family:var(--mono);font-size:2.1rem;font-weight:700;color:rgba(243,239,232,.18);white-space:nowrap;animation:marq 24s linear infinite}
+.marq em{font-style:normal;color:var(--coral2)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.src{font-size:.85rem;color:var(--dim);margin-top:18px}
+footer{padding:50px 0 60px;color:var(--dim);font-size:.86rem}
+footer a{text-decoration:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,9,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb-top,.lb-mid{display:flex;align-items:center;gap:16px;width:min(1200px,100%)}
+.lb-top{justify-content:space-between;font-size:1.1rem;font-weight:600}
+.lb-media{flex:1;min-width:0;display:flex;justify-content:center}
+.lb-media img,.lb-media video{max-width:100%;max-height:72vh;border-radius:14px;box-shadow:0 40px 120px -20px rgba(255,94,58,.45);animation:lbzoom .55s var(--ease) both}
+@keyframes lbzoom{from{opacity:0;transform:scale(.86) translateY(30px)}to{opacity:1;transform:none}}
+.cbtn{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,181,71,.4);background:rgba(255,181,71,.08);color:var(--gold);font-size:1.4rem;cursor:pointer;transition:background .25s,transform .25s}
+.cbtn:hover{background:rgba(255,181,71,.2);transform:scale(1.08)}
+.cbtn.x{color:var(--text);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.thumbs{display:flex;gap:10px}
+.thumbs button{width:96px;height:54px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:.25s}
+.thumbs button.on{border-color:var(--gold);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+@media (max-width:900px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}
+  .t-sales,.t-rep{grid-column:span 2}
+  .tour{flex-direction:column}
+  .tour-media{position:relative;top:0;order:-1;width:100%}
+  .tstep{min-height:auto;padding:26px 0;opacity:1;transform:none}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .t-sales,.t-rep,.t-ring{grid-column:auto;grid-row:auto}
+  .tile{min-height:190px}
+  .t-sales .spark{height:110px}
+  .dots{grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+  .cbtn{flex-basis:44px;width:44px;height:44px}
+  .thumbs button{width:72px;height:42px}
+}
+@media (hover:none){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .w,.fade,.rv{opacity:1;transform:none;filter:none}
+  .shot{transform:none}
+  .dots span,.spark .pk{transform:none}
+  .spark .ln{stroke-dashoffset:0}
+}
+
+.tile .v.sm{font-size:2.6rem}
+.bento{grid-auto-rows:minmax(210px,auto);grid-auto-flow:row dense}
+.tile{gap:10px}
+.scard{flex-wrap:wrap}
+.scard>div{flex:1 1 240px;min-width:0}
+.scard .big{white-space:nowrap;min-width:110px}
+.t-big{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#1A120F,#0F0C0B);border-color:rgba(255,94,58,.25)}
+.t-big .v{font-size:clamp(3.4rem,6.4vw,5.6rem);color:var(--gold);margin-top:10px}
+.t-wide{grid-column:span 2}
+.t-full{grid-column:1/-1}
+.t-full .hbars{max-width:640px}
+.t-mint{background:linear-gradient(180deg,#0D1A18,#0A0F0E);border-color:rgba(94,234,212,.25)}
+.t-mint .v{color:var(--mint)}
+.hbars{display:flex;flex-direction:column;gap:12px}
+.hb{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted)}
+.hb .l{flex:0 0 96px}
+.hb .tr{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.hb .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width 1.6s var(--ease)}
+.hb .tr i.m{background:linear-gradient(90deg,#2BB8A3,var(--mint))}
+.hb .vv{flex:0 0 74px;font-family:var(--mono);color:var(--text);direction:ltr;text-align:right}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin-top:8px}
+.tbl table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.tbl th,.tbl td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl th{background:#15161F;font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--gold);letter-spacing:.04em}
+.tbl td{color:#DCD6CC;font-family:var(--mono)}
+.tbl td.ar{font-family:inherit;text-align:left}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl .hi{color:var(--coral2);font-weight:600}.tbl .neg{color:var(--mint);font-weight:600}.tbl .thin{color:var(--dim)}
+.note{font-size:.84rem;color:var(--dim);margin-top:12px}
+.sub-h{font-size:1.35rem;font-weight:700;margin:46px 0 16px}
+.disc{margin-top:18px;padding:18px 22px;border-radius:16px;border:1px dashed rgba(255,181,71,.4);background:rgba(255,181,71,.05);font-size:.92rem;color:#E6DCC8}
+.gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.gstat{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.gstat b{display:block;font-family:var(--mono);font-size:1.5rem;color:var(--gold);margin-bottom:6px}
+.gstat span{display:block;font-size:.9rem;font-weight:300;color:var(--muted)}
+.gstat i{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--dim);margin-top:8px}
+@media (max-width:900px){.t-big,.t-wide{grid-column:span 2}}
+@media (max-width:560px){.t-big,.t-wide{grid-column:auto;grid-row:auto}}
+
+/* Arabic letters must stay connected on mobile */
+*{letter-spacing:normal!important}
+</style>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#f9f3e7">
+</head>
+<body>
+<div class="glow a" aria-hidden="true"></div>
+<div class="glow b" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="top fade">
+    <span style="display:inline-flex;gap:8px;align-items:center"><a class="pill" href="index.html?lang=en">← Back to profile</a><a class="pill langpill" href="pay-equity.html" lang="ar" hreflang="ar">ع</a></span><span class="sunmark"><svg width="40" height="22" viewBox="0 0 120 66" fill="none" stroke="#c0362c" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M44 60a16 16 0 0 1 32 0"/><path d="M60 34V8M47 36 36 16M73 36 84 16M38 44 18 32M82 44 102 32"/></svg></span>
+    <span class="eyebrow">CASE STUDY · HR ANALYTICS</span>
+  </div>
+
+  <header class="hero">
+    <span class="badge fade">HR ANALYTICS · POWER BI</span>
+    <h1><span class="w">Pay</span> <span class="w">Equity</span><br><span class="w grad">Analysis</span></h1>
+    <p class="lede fade">I started this project with one question: if we find a difference between men’s and women’s average pay, is that proof of discrimination? The answer is more complex than yes or no, and this analysis shows how to break the number down instead of taking it at face value. The goal is to separate a problem in pay itself from a problem in how jobs are distributed, because each needs a completely different fix.</p>
+  </header>
+
+  <!-- ============ جولة في اللوحة ============ -->
+  <section style="padding-top:40px">
+    <h2 class="rv">Dashboard <span style="color:var(--gold)">tour</span></h2>
+    <div class="tour">
+      <div class="tour-text">
+        <div class="tstep" data-step="0">
+          <span class="n" dir="ltr">01 / 03</span>
+          <h3>Overview</h3>
+          <p>A raw gap of 25.24%, and how employees are spread across job grades by gender.</p>
+          <button type="button" class="gbtn" data-open="0">Enlarge ↗</button>
+        </div>
+        <div class="tstep" data-step="1">
+          <span class="n" dir="ltr">02 / 03</span>
+          <h3>Pay within each grade</h3>
+          <p>Median pay in each grade by gender, and the gap within each grade.</p>
+          <button type="button" class="gbtn" data-open="1">Enlarge ↗</button>
+        </div>
+        <div class="tstep" data-step="2">
+          <span class="n" dir="ltr">03 / 03</span>
+          <h3>Grade 3</h3>
+          <p>In grade 3, women have longer tenure, yet earn 5.69% less.</p>
+          <button type="button" class="gbtn" data-open="2">Enlarge ↗</button>
+        </div>
+      </div>
+      <div class="tour-media">
+        <div class="frame" data-tilt="5">
+          <div class="stage">
+            <button type="button" class="gimg" data-g="0" data-open="0" data-title="Overview" aria-label="Enlarge: Overview"><img src="pay-equity-p1.png" alt="Overview: headcount, median pay, raw gap and distribution across grades" loading="lazy"></button>
+            <button type="button" class="gimg" data-g="1" data-open="1" data-title="Pay within each grade" aria-label="Enlarge: Pay within each grade"><img src="pay-equity-p2.png" alt="Median pay by grade and gender, and the gap within each grade" loading="lazy"></button>
+            <button type="button" class="gimg" data-g="2" data-open="2" data-title="Grade 3" aria-label="Enlarge: Grade 3"><img src="pay-equity-p3.png" alt="Grade 3: longer tenure, lower pay for women" loading="lazy"></button>
+          </div>
+          <div class="gfoot"><span id="gCount" dir="ltr">01 / 03</span><div class="bar"><i id="gProg"></i></div></div>
+        </div>
+        <p class="note">A visual summary of the findings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ الأرقام ============ -->
+  <section>
+    <h2 class="rv">At a <span style="color:var(--gold)">glance</span></h2>
+    <div class="bento">
+      <div class="rv d1 tile t-big" data-tilt="9">
+        <div class="k">Raw gap in median pay</div>
+        <div class="v" data-count="25.24" data-dec="2" data-suf="%" data-pre="">0</div><div style="margin-top:22px"><div class="hbars"><div class="hb"><span class="l">Women</span><span class="tr"><i class="" data-w="74.8%"></i></span><span class="vv">5,850</span></div><div class="hb"><span class="l">Men</span><span class="tr"><i class="" data-w="100.0%"></i></span><span class="vv">7,825</span></div></div><div class="s" style="margin-top:10px;color:var(--muted)">Median pay (SAR, full-time equivalent)</div></div>
+        <div class="s">shrinks to 3–19% when compared within the same grade</div>
+      </div>
+      <div class="rv d2 tile " data-tilt="12">
+        <div class="k">employee records after cleaning</div>
+        <div class="v" data-count="420" data-dec="0" data-suf="" data-pre="">0</div>
+        <div class="s">82 women · 338 men</div>
+      </div>
+      <div class="rv d3 tile t-mint" data-tilt="12">
+        <div class="k">women in grades 9 and 10</div>
+        <div class="v" data-count="0" data-dec="0" data-suf="" data-pre="">0</div>
+        <div class="s">No representation at the top</div>
+      </div>
+      <div class="rv d4 tile t-wide" data-tilt="5">
+        <div class="k">Share of women by grade</div>
+        <div class="v" data-count="39" data-dec="0" data-suf="%" data-pre="">0</div><div style="margin-top:14px"><div class="hbars"><div class="hb"><span class="l">Grade 1</span><span class="tr"><i class="m" data-w="100.0%"></i></span><span class="vv">39%</span></div><div class="hb"><span class="l">Grade 4</span><span class="tr"><i class="m" data-w="38.5%"></i></span><span class="vv">15%</span></div><div class="hb"><span class="l">Grade 7</span><span class="tr"><i class="m" data-w="35.9%"></i></span><span class="vv">14%</span></div><div class="hb"><span class="l">Grade 10</span><span class="tr"><i class="m" data-w="1.0%"></i></span><span class="vv">0%</span></div></div></div>
+        <div class="s">in grade 1, falling to zero at the top</div>
+      </div>
+      <div class="rv d5 tile t-full" data-tilt="6">
+        <div class="k">Gap in grade 3</div>
+        <div class="v" data-count="5.69" data-dec="2" data-suf="%" data-pre="">0</div>
+        <div class="s">Women have longer tenure (4.1 vs 3.3 years) yet lower pay</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ خطوات العمل ============ -->
+  <section>
+    <h2 class="rv">How I <span style="color:var(--mint)">built it</span></h2>
+    <div class="steps">
+      <div class="step rv d1"><span class="n">01</span><h4>Data cleaning</h4><p>Removed duplicate records by employee ID and standardised gender and department values.</p></div>
+      <div class="step rv d2"><span class="n">02</span><h4>Normalising pay to full-time equivalent</h4><p>I built a <code>Basic FTE</code> column that divides salary by the employee’s FTE ratio.</p></div>
+      <div class="step rv d3"><span class="n">03</span><h4>Measuring the raw gap</h4><p>I compared women’s median pay with men’s median pay across the whole company.</p></div>
+      <div class="step rv d4"><span class="n">04</span><h4>Checking legitimate factors</h4><p>Before calling any difference “unjustified”, I measured four factors that usually explain pay differences: tenure, prior experience, performance rating and supervisory role. Without this step, the analysis becomes an accusation rather than an analysis.</p></div>
+      <div class="step rv d1"><span class="n">05</span><h4>Comparing within the same grade</h4><p>I repeated the comparison within each job grade separately. This is where the difference shows between a problem in <strong>the pay for the same job</strong> and a problem in <strong>how jobs are distributed</strong>.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ المشاكل ============ -->
+  <section>
+    <h2 class="rv">Problems I faced <span style="color:var(--gold)">and how I solved them</span></h2>
+    <div class="prob">
+      <div class="pcard rv d1" data-tilt="6"><span class="tag">PROBLEM 01</span><h4>The gap came out at 25.88% instead of 25.24%</h4><p>One department was written two ways because of a trailing space, and five gender values were abbreviated. Power BI gives no error when a label appears in two forms — it treats them as two separate categories and returns a number that looks reasonable but is wrong. I standardised the values, the missing records came back, and the correct gap appeared.</p></div>
+      <div class="pcard rv d2" data-tilt="6"><span class="tag">PROBLEM 02</span><h4>Part-time work distorts the gap</h4><p>A part-time employee earns less because they work fewer hours, not because of unfairness. Without adjustment, the hours difference leaks into the gap. So I built a <code>Basic FTE</code> column that puts all pay on a full-time basis.</p></div>
+      <div class="pcard rv d3" data-tilt="6"><span class="tag">PROBLEM 03</span><h4>The mean inflates the gap</h4><p>The mean is pulled by a handful of very high salaries. In this data, everyone in the top two grades is a man, so the mean would inflate the gap because of six people rather than the overall picture. So I used the median instead of the mean.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ الملخص ============ -->
+  <section>
+    <h2 class="rv">Summary</h2>
+    <div class="sum">
+      <div class="scard rv d1"><span class="big">25% → 3–19%</span><div><p><strong>Two-thirds of the gap comes from distribution, not pay itself:</strong> the raw gap is 25.24%, but it shrinks to between 3% and 19% when compared within the same grade. Most of it comes from where women sit in the job structure, not from the pay set for the same job.</p></div></div>
+      <div class="scard rv d2"><span class="big">60% → 0</span><div><p><strong>No representation at the top:</strong> the share of women falls steadily as grades rise: 60% in the lowest grades, 10% in grades 7 and 8, and zero in grades 9 and 10.</p></div></div>
+      <div class="scard rv d1 wide"><span class="big">5.69%</span><div><p><strong>A remaining gap that legitimate factors don’t explain:</strong> the clearest example is grade 3: women there have <strong>longer tenure</strong> at the company (4.1 vs 3.3 years), nearly identical prior experience, and no one on either side in a supervisory role — yet their median pay is 5.69% lower.</p></div></div>
+    </div>
+    <h3 class="sub-h rv">The gap within each grade</h3>
+    <div class="tbl rv"><table>
+      <thead><tr><th>Grade</th><th>Women</th><th>Men</th><th>Women’s median pay</th><th>Men’s median pay</th><th>Gap</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>17</td><td>27</td><td>4,050</td><td>4,833</td><td class="hi">16.21%</td></tr>
+        <tr><td>2</td><td>13</td><td>40</td><td>4,700</td><td>5,158</td><td>8.89%</td></tr>
+        <tr><td>3</td><td>19</td><td>57</td><td>5,800</td><td>6,150</td><td>5.69%</td></tr>
+        <tr><td>4</td><td>9</td><td>53</td><td>6,500</td><td>7,350</td><td class="hi">11.56%</td></tr>
+        <tr><td>5</td><td>9</td><td>48</td><td>8,500</td><td>8,800</td><td>3.41%</td></tr>
+        <tr><td>6</td><td>7</td><td>41</td><td>9,950</td><td>10,950</td><td>9.13%</td></tr>
+        <tr><td>7</td><td>4</td><td>24</td><td>10,725</td><td>13,225</td><td class="hi">18.90%</td></tr>
+        <tr><td>8</td><td>4</td><td>27</td><td>16,950</td><td>15,500</td><td class="neg">−9.35%</td></tr>
+        <tr><td>9</td><td class="thin">0</td><td>15</td><td class="thin">—</td><td>19,950</td><td class="thin">—</td></tr>
+        <tr><td>10</td><td class="thin">0</td><td>6</td><td class="thin">—</td><td>22,342</td><td class="thin">—</td></tr>
+      </tbody></table></div>
+    <p class="note rv">Pay in SAR on a full-time basis. Grades 7 and 8 have only four women, so their figures are less stable and should not drive a decision on their own.</p>
+    <h3 class="sub-h rv">Recommendations</h3>
+    <ul class="recs rv"><li><b>Review individual cases in the grades with the largest gaps:</b> grades 1, 4 and 7 deserve a look at individual files: hire date, starting salary and raise history. The overall number tells us where to look; the individual file explains why.</li><li><b>Examine the promotion path, not the pay scale:</b> the absence of women from the top two grades isn’t fixed by raising salaries. It’s fixed by reviewing the nomination criteria for supervisory roles and who gets invited to them.</li><li><b>Review pay at hiring:</b> the gap exists in the lowest grades, where prior experience is near zero for both sides — which points to the entry point rather than later raises.</li></ul>
+    <div class="disc rv"><strong>The data in this project is entirely synthetic.</strong> It was generated for learning purposes and does not belong to any real organisation or employees. Only the methodology transfers to real data.</div>
+  </section>
+</div>
+
+<div class="marq" aria-hidden="true"><div><span>POWER BI</span><em>✦</em><span>POWER QUERY</span><em>✦</em><span>DAX</span><em>✦</em><span>EXCEL</span><em>✦</em><span>PAY EQUITY</span><em>✦</em><span>POWER BI</span><em>✦</em><span>POWER QUERY</span><em>✦</em><span>DAX</span><em>✦</em><span>EXCEL</span><em>✦</em><span>PAY EQUITY</span><em>✦</em></div></div>
+
+<div class="wrap">
+  <p class="src">Tools: Power BI · Power Query · DAX · Excel.</p>
+  <footer>Wahaj Alkebiri · HR Operations & Data Analytics · <a href="index.html?lang=en">More projects</a></footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <div class="lb-top"><span id="lbTitle"></span><button type="button" class="cbtn x" id="lbClose" aria-label="Close">×</button></div>
+  <div class="lb-mid">
+    <button type="button" class="cbtn" id="lbPrev" aria-label="Previous">›</button>
+    <div class="lb-media" id="lbMedia"></div>
+    <button type="button" class="cbtn" id="lbNext" aria-label="Next">‹</button>
+  </div>
+  <div class="thumbs" id="lbThumbs"></div>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hover = matchMedia('(hover:hover)').matches;
+  var cur = document.getElementById('cursor');
+  if (!reduce && hover) {
+    var tx=0,ty=0,cx=0,cy=0,raf=null;
+    addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;cur.classList.add('on');if(!raf)raf=requestAnimationFrame(loop);});
+    function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.5)?requestAnimationFrame(loop):null;}
+    document.addEventListener('mouseleave',function(){cur.classList.remove('on');});
+    document.querySelectorAll('[data-tilt]').forEach(function(el){
+      var max=+el.dataset.tilt||8;
+      el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();var px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        el.style.transform='perspective(1100px) rotateX('+(-py*max).toFixed(2)+'deg) rotateY('+(px*max).toFixed(2)+'deg) scale(1.015)';});
+      el.addEventListener('mouseleave',function(){el.style.transform='';});
+    });
+  }
+  function countUp(el){
+    if(el.dataset.done)return;el.dataset.done=1;
+    var to=+el.dataset.count,dec=+el.dataset.dec,suf=el.dataset.suf||'',pre=el.dataset.pre||'',t0=performance.now(),dur=reduce?0:1700;
+    var fmt=function(x){var s=x.toFixed(dec);if(el.dataset.comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.');}return pre+s+suf;};
+    (function step(now){var t=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-t,3);el.textContent=fmt(to*e);if(t<1)requestAnimationFrame(step);})(t0);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);
+    el.querySelectorAll('[data-count]').forEach(countUp);
+    el.querySelectorAll('[data-w]').forEach(function(b){b.style.width=b.dataset.w;});
+  });},{threshold:.18});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var steps=[].slice.call(document.querySelectorAll('.tstep')),imgs=[].slice.call(document.querySelectorAll('.gimg'));
+  var n=imgs.length,gCount=document.getElementById('gCount'),gProg=document.getElementById('gProg');
+  function pad(x){return (x<10?'0':'')+x;}
+  function setActive(k){steps.forEach(function(s,i){s.classList.toggle('on',i===k);});
+    imgs.forEach(function(m,i){m.classList.toggle('on',i===k);m.classList.toggle('past',i<k);});
+    gCount.textContent=pad(k+1)+' / '+pad(n);gProg.style.width=((k+1)/n*100)+'%';}
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(+e.target.dataset.step);});},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){so.observe(s);s.addEventListener('mouseenter',function(){setActive(+s.dataset.step);});});
+  setActive(0);
+
+  var G=imgs.map(function(m){var im=m.querySelector('img');return {type:m.dataset.video?'video':'img',src:m.dataset.video||im.getAttribute('src'),thumb:im.getAttribute('src'),title:m.dataset.title};});
+  var lb=document.getElementById('lb'),media=document.getElementById('lbMedia'),title=document.getElementById('lbTitle'),th=document.getElementById('lbThumbs'),idx=0,last=null;
+  th.innerHTML=G.map(function(g,i){return '<button type="button" data-i="'+i+'" aria-label="'+g.title+'"><img src="'+g.thumb+'" alt=""></button>';}).join('');
+  function show(i){idx=(i+G.length)%G.length;var g=G[idx];
+    media.innerHTML=g.type==='video'?'<video src="'+g.src+'" poster="'+g.thumb+'" controls autoplay muted playsinline></video>':'<img src="'+g.src+'" alt="'+g.title+'">';
+    title.textContent=g.title;th.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===idx);});}
+  function open(i){last=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('lbClose').focus();}
+  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';media.innerHTML='';if(last)last.focus();}
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(+b.dataset.open);});});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbNext').addEventListener('click',function(){show(idx+1);});
+  document.getElementById('lbPrev').addEventListener('click',function(){show(idx-1);});
+  th.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1);});
+})();
+</script>
+</body>
+</html>

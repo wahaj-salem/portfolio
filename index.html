@@ -219,6 +219,7 @@ var P=[
 {img:'',badge:'70%',href:'overtime-agent.html',spot:[78,226,104],bc:"#2f6fd6",fc:"#ffffff"}];
 var PAPERS=[['2024','Engineering, Technology & Applied Science Research',1],['2025','Journal of Applied Research and Technology',0],['2022','Postmodern Openings · Web of Science',0],['2021','NGIS 2021 · Workshop Paper',0]];
 var lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
+var qs=/[?&]lang=(en|ar)/.exec(location.search);if(qs){lang=qs[1];try{localStorage.setItem('lang',lang)}catch(e){}}
 var cluster=document.getElementById('cluster'),sheet=document.getElementById('sheet'),sbody=document.getElementById('sbody'),kick=document.getElementById('kick'),closeB=document.getElementById('close');
 var bubbles=[],mode=null,idx=0,cost=false,lastFocus=null;
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -231,7 +232,7 @@ b.addEventListener('pointermove',function(e){showLens(i,e)});
 b.addEventListener('pointerleave',hideLens);b.addEventListener('pointercancel',hideLens);
 b.addEventListener('click',function(e){hideLens();b.classList.remove('press');void b.offsetWidth;b.classList.add('press');var r=b.getBoundingClientRect();setTimeout(function(){go(i,r.left+r.width/2,r.top+r.height/2)},420)});
 cluster.appendChild(b);bubbles.push(b)});
-function go(i,x,y){var c=document.getElementById('curtain'),p=P[i];c.style.transition='none';c.style.background=p.bc;c.style.clipPath='circle(0% at '+x+'px '+y+'px)';void c.offsetWidth;c.style.transition='clip-path .7s cubic-bezier(.76,0,.24,1)';c.style.clipPath='circle(150% at '+x+'px '+y+'px)';setTimeout(function(){location.href=p.href},650)}
+function go(i,x,y){var c=document.getElementById('curtain'),p=P[i];c.style.transition='none';c.style.background=p.bc;c.style.clipPath='circle(0% at '+x+'px '+y+'px)';void c.offsetWidth;c.style.transition='clip-path .7s cubic-bezier(.76,0,.24,1)';c.style.clipPath='circle(150% at '+x+'px '+y+'px)';setTimeout(function(){location.href=lang==='en'?p.href.replace('.html','-en.html'):p.href},650)}
 window.addEventListener('pageshow',function(){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at 50% 50%)';bubbles.forEach(function(b){b.classList.remove('press')});hideLens()});
 function showLens(i,e){var b=bubbles[i],r=b.getBoundingClientRect();
 b.style.setProperty('--px',(((e.clientX-r.left)/r.width)-.5).toFixed(3));b.style.setProperty('--py',(((e.clientY-r.top)/r.height)-.5).toFixed(3));
