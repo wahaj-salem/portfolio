@@ -26,6 +26,12 @@ button{font-family:inherit}
 .menu a{padding:8px 13px;border-radius:999px;color:#e9efe0;text-decoration:none;font-size:13px;transition:background .25s}
 .menu a:hover{background:rgba(255,255,255,.12)}
 .tools{display:flex;gap:6px;align-items:center}
+.navsp{width:96px}
+@media (max-width:720px){.navsp{display:none}.nav{justify-content:flex-end}}
+.w1{position:relative;display:inline-block}
+.w1 svg{position:absolute;left:50%;top:-.28em;width:.62em;height:.34em;transform:translateX(-50%);overflow:visible}
+.w1 .rays{transform-origin:60px 60px;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.8}50%{transform:scale(1.06);opacity:1}}
 .lang{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:13px 'JetBrains Mono',monospace;cursor:pointer}
 .cv{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;background:var(--ink);color:#f7f5ee;text-decoration:none;font-size:13px;font-weight:600}
 [dir=rtl] .cv{padding:0 16px 0 6px}
@@ -34,7 +40,7 @@ button{font-family:inherit}
 @media (max-width:720px){.menu{display:none}}
 /* hero */
 .hero{max-width:1160px;margin:0 auto;padding:56px 20px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.hero h1{font:700 clamp(48px,11vw,120px)/1 'Markazi Text',serif;letter-spacing:-.01em}
+.hero h1{font:700 clamp(48px,11vw,120px)/1 'Markazi Text',serif;letter-spacing:-.01em;padding-top:.32em}
 .hero h1 span{display:inline-block;animation:rise 1s cubic-bezier(.16,1,.3,1) both}
 .hero h1 span:nth-child(2){animation-delay:.12s}
 @keyframes rise{from{opacity:0;transform:translateY(40%) rotate(4deg)}to{opacity:1;transform:none}}
@@ -51,6 +57,7 @@ button{font-family:inherit}
 .art b{padding:5px 9px;border-radius:999px;border:1.5px dashed var(--ink);font-weight:600}
 .art b+b{border:0;background:var(--ink);color:var(--lime)}
 .hint{text-align:center;margin-top:4px}
+[lang=ar] .hint{letter-spacing:normal;font-family:'Readex Pro',sans-serif;font-size:12px}
 /* about: floating cards */
 section{max-width:1160px;margin:0 auto;padding:110px 20px 0}
 .kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px}
@@ -120,12 +127,22 @@ body{position:relative}
 .hl::after{content:"";position:absolute;left:-4%;right:-4%;bottom:8%;height:32%;background:#dff35e;z-index:-1;border-radius:6px;transform:rotate(-1.5deg) scaleX(0);transform-origin:right;animation:mark .9s .7s cubic-bezier(.16,1,.3,1) forwards}
 [dir=ltr] .hl::after{transform-origin:left}
 @keyframes mark{to{transform:rotate(-1.5deg) scaleX(1)}}
-.marq{margin-top:70px;background:#1e3328;color:#dff35e;transform:rotate(-2deg);padding:16px 0;overflow:hidden;box-shadow:0 20px 40px -20px rgba(30,51,40,.5)}
-.marq div{display:flex;gap:28px;width:max-content;align-items:center;font:700 clamp(26px,4vw,40px)/1 'Markazi Text',serif;white-space:nowrap;animation:mq 34s linear infinite}
-.marq em{font-style:normal;color:#f4a285;font-size:.7em}
-@keyframes mq{to{transform:translateX(-33.333%)}}
-[dir=rtl] .marq div{animation-name:mqr}
-@keyframes mqr{to{transform:translateX(33.333%)}}
+.flow{max-width:1160px;margin:80px auto 0;padding:0 20px}
+.flk{display:block;font:700 clamp(30px,4vw,44px)/1.1 'Markazi Text',serif;margin-bottom:22px}
+.fl{display:flex;align-items:stretch;gap:0}
+.st{flex:1;min-width:0;border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 40px -24px rgba(30,51,40,.45);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.st:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.st small{font:11px 'JetBrains Mono',monospace;opacity:.7}
+.st b{font:700 26px/1.2 'Markazi Text',serif}
+.st span{font-size:13px;line-height:1.6}
+.s0{background:var(--cream)}.s1{background:var(--lav)}.s2{background:var(--lime)}.s3{background:var(--ink);color:#f7f5ee}
+.ar{flex:0 0 44px;align-self:center;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);position:relative}
+.ar::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#c4553a;animation:run 2.4s linear infinite}
+[dir=ltr] .ar::after{left:0}[dir=rtl] .ar::after{right:0}
+@keyframes run{to{transform:translateX(34px)}}
+[dir=rtl] .ar::after{animation-name:runr}
+@keyframes runr{to{transform:translateX(-34px)}}
+@media (max-width:720px){.fl{flex-direction:column}.ar{flex:0 0 34px;width:2px;height:34px;align-self:center;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 12px)}.ar::after{left:-4px!important;right:auto!important;top:0;animation-name:rund!important}@keyframes rund{to{transform:translateY(24px)}}}
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
 @media (max-width:720px){#work{margin-top:34px}}
@@ -135,7 +152,7 @@ body{position:relative}
 </head>
 <body>
 <nav class="nav">
-<a class="logo" href="#top" aria-label="Wahaj"><svg width="34" height="19" viewBox="0 0 120 66" fill="none" stroke="#e8896b" stroke-width="7" stroke-linecap="round" aria-hidden="true"><line x1="81.7" y1="56.2" x2="111.2" y2="51.0"/><line x1="79.1" y1="49.0" x2="94.6" y2="40.0"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60.0" y1="38.0" x2="60.0" y2="8.0"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49.0" x2="25.4" y2="40.0"/><line x1="38.3" y1="56.2" x2="8.8" y2="51.0"/><path d="M44 60a16 16 0 0 1 32 0"/></svg><span data-t="short"></span></a>
+<span class="navsp" aria-hidden="true"></span>
 <div class="menu"><a href="#work" data-t="m1"></a><a href="#about" data-t="m2"></a><a href="#research" data-t="m3"></a><a href="#contact" data-t="m4"></a></div>
 <div class="tools"><button class="lang" id="lang" type="button"></button><a class="cv" href="Wahaj-Alkebiri-CV.pdf" download><span data-t="cv"></span><i aria-hidden="true">↗</i></a></div>
 </nav>
@@ -151,7 +168,7 @@ body{position:relative}
 <div class="stage" id="stage" role="region" aria-roledescription="carousel"></div>
 <p class="hint mono" data-t="hint"></p>
 </div>
-<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+<div class="flow rv" id="flow"></div>
 <section id="about" class="rv">
 <div class="kicker"><span class="mono" dir="ltr">01 — ABOUT</span><i></i></div>
 <div class="about">
@@ -159,7 +176,7 @@ body{position:relative}
 <h2 data-t="aboutH"></h2>
 <p class="big" style="margin-top:18px" data-t="aboutP"></p>
 <div class="rows" id="exp" style="margin-top:28px"></div>
-<div class="tk"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Pandas</span><span>Excel</span><span>Streamlit</span><span>Machine Learning</span></div>
+<div class="tk"><span>Process Automation</span><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Pandas</span><span>Excel</span><span>Streamlit</span><span>Machine Learning</span></div>
 </div>
 <div class="float" id="float">
 <div class="fc f1"><small class="mono" dir="ltr">PAYROLL</small><b>+1,600</b><span data-t="s1"></span></div>
@@ -185,14 +202,15 @@ body{position:relative}
 <div id="curtain" aria-hidden="true"></div>
 <script>
 (function(){
-var T={ar:{short:'وهج',name:['وهج','الكبيري'],m1:'المشاريع',m2:'عني',m3:'الأبحاث',m4:'تواصل',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية · آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحوّل بيانات الموارد البشرية إلى مؤشرات واضحة تدعم القرار، بين الرواتب ولوحات Power BI والأتمتة.',hint:'اسحب لتدوير المشاريع · اضغط لفتح المشروع',aboutH:'خبرة تشغيلية بعين تحليلية',aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',s1:'موظف في مسيّر الرواتب',s2:'أسرع بعد أتمتة إدخال الإضافي',s3:'أبحاث محكّمة منشورة',s4:'سنوات في عمليات الموارد البشرية',resH:'أبحاثي',contactH:'لنتحدث',giant:'وهج الكبيري',
+var T={ar:{short:'وهج',name:['وهج','الكبيري'],m1:'المشاريع',m2:'عني',m3:'الأبحاث',m4:'تواصل',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية بشركة آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحلّل بيانات الموارد البشرية وأؤتمت عملياتها اليومية، لتصير الأرقام أوضح والقرارات أسرع.',hint:'اسحب لتدوير المشاريع · اضغط لفتح المشروع',aboutH:'خبرة تشغيلية بعين تحليلية',aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',s1:'موظف في مسيّر الرواتب',s2:'أسرع بعد أتمتة إدخال الإضافي',s3:'أبحاث محكّمة منشورة',s4:'سنوات في عمليات الموارد البشرية',resH:'أبحاثي',contactH:'لنتحدث',giant:'وهج الكبيري',
 exp:[['أخصائية عمليات موارد بشرية','شركة آل طاوي للتشييد والبناء','2023 — NOW'],['ماجستير علوم وهندسة الحاسب','جامعة جدة','2025'],['بكالوريوس علوم الحاسب','جامعة بيشة','2019']],
 lead1:'الباحثة الأولى',co:'باحثة مشاركة',papers:['التنبؤ بعدد الأعطال في البرمجيات بالتعلّم العميق','نموذج تنبؤي لنظام توصية سياحي ذكي','التنبؤ بانتشار الأخبار الزائفة العربية','تطبيق لاستخلاص بيانات المجلات العلمية'],
-p:['لوحة معلومات القوى العاملة','لوحة مبيعات متجر Olist','تحليل دوران الموظفين','تحليل عدالة الرواتب','أتمتة إدخال الإضافي'],pc:['القوى العاملة','مبيعات Olist','دوران الموظفين','عدالة الرواتب','أتمتة الإضافي'],avail:'متاحة للفرص الجديدة',marq:['تحليل بيانات الموارد البشرية','Power BI','أتمتة العمليات','Python','الرواتب والتأمينات','DAX','تعلّم الآلة'],sheet:'كشف'},
-en:{short:'Wahaj',name:['Wahaj','Alkebiri'],m1:'Projects',m2:'About',m3:'Research',m4:'Contact',cv:'Résumé',role:'HR Operations Specialist · Al-Tawi Construction Company<br>MSc Computer Science &amp; Engineering · University of Jeddah',lead:'I turn HR data into clear, decision-ready indicators — across payroll, Power BI dashboards and automation.',hint:'Drag to spin the projects · tap to open one',aboutH:'Operational HR, analytical eye',aboutP:'HR Operations Specialist with three years of experience. I manage payroll for 1,600+ employees and build Power BI dashboards and Python analyses that turn HR data into decision-ready indicators.',s1:'employees on payroll',s2:'faster overtime processing after automation',s3:'peer-reviewed papers',s4:'years in HR operations',resH:'Research',contactH:"Let's talk",giant:'Wahaj Alkebiri',
+p:['لوحة معلومات القوى العاملة','لوحة مبيعات متجر Olist','تحليل دوران الموظفين','تحليل عدالة الرواتب','أتمتة إدخال الإضافي'],pc:['القوى العاملة','مبيعات Olist','دوران الموظفين','عدالة الرواتب','أتمتة الإضافي'],avail:'متاحة للفرص الجديدة',flowH:'كيف أشتغل',flow:[['البيانات الخام','كشوف، أنظمة، ملفات Excel'],['التنظيف والتحليل','Python · Power Query'],['لوحات ومؤشرات','Power BI · DAX'],['الأتمتة','تطبيقات توفّر الوقت والجهد']],sheet:'كشف'},
+en:{short:'Wahaj',name:['Wahaj','Alkebiri'],m1:'Projects',m2:'About',m3:'Research',m4:'Contact',cv:'Résumé',role:'HR Operations Specialist at Al-Tawi Construction Company<br>MSc Computer Science &amp; Engineering · University of Jeddah',lead:'I analyse HR data and automate everyday HR processes — so the numbers are clearer and decisions come faster.',hint:'Drag to spin the projects · tap to open one',aboutH:'Operational HR, analytical eye',aboutP:'HR Operations Specialist with three years of experience. I manage payroll for 1,600+ employees and build Power BI dashboards and Python analyses that turn HR data into decision-ready indicators.',s1:'employees on payroll',s2:'faster overtime processing after automation',s3:'peer-reviewed papers',s4:'years in HR operations',resH:'Research',contactH:"Let's talk",giant:'Wahaj Alkebiri',
 exp:[['HR Operations Specialist','Al-Tawi Construction Company','2023 — NOW'],['MSc Computer Science & Engineering','University of Jeddah','2025'],['BSc Computer Science','University of Bisha','2019']],
 lead1:'First author',co:'Co-author',papers:['Predicting the Number of Software Faults using Deep Learning','Machine Learning Predictive Model for an Intelligent Tourism Recommendation System','Multi-scale Machine Learning Prediction of the Spread of Arabic Online Fake News','Web Scraper Application for Extracting Scientific Journals Data'],
-p:['HR Workforce Dashboard','Olist Sales Dashboard','Employee Turnover Analysis','Pay Equity Analysis','Overtime Entry Automation'],pc:['Workforce','Olist Sales','Turnover','Pay Equity','Overtime Automation'],avail:'Open to new opportunities',marq:['People Analytics','Power BI','Process Automation','Python','Payroll & GOSI','DAX','Machine Learning'],sheet:'Sheet'}};
+p:['HR Workforce Dashboard','Olist Sales Dashboard','Employee Turnover Analysis','Pay Equity Analysis','Overtime Entry Automation'],pc:['Workforce','Olist Sales','Turnover','Pay Equity','Overtime Automation'],avail:'Open to new opportunities',flowH:'How I work',flow:[['Raw data','Sheets, systems, Excel files'],['Clean & analyse','Python · Power Query'],['Dashboards & KPIs','Power BI · DAX'],['Automate','Apps that save time and effort']],sheet:'Sheet'}};
+var SUN='<svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><g class="rays"><line x1="81.7" y1="56.2" x2="111.2" y2="51.0"/><line x1="79.1" y1="49.0" x2="94.6" y2="40.0"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60.0" y1="38.0" x2="60.0" y2="8.0"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49.0" x2="25.4" y2="40.0"/><line x1="38.3" y1="56.2" x2="8.8" y2="51.0"/></g><path d="M44 60a16 16 0 0 1 32 0"/></svg>';
 var HREF=['workforce-dashboard.html','olist-sales.html','altawi-turnover.html','pay-equity.html','overtime-agent.html'];
 var R1=[['workforce-p1.png',0],['olist-dashboard.png',1],['turnover-p1.png',2],['pay-equity-p1.png',3],['',4],['workforce-p2.png',0],['olist-filtered.png',1],['turnover-p2.png',2],['pay-equity-p2.png',3],['workforce-p3.png',0]];
 var R2=[['pay-equity-p3.png',3],['',4],['workforce-p2.png',0],['olist-dashboard.png',1],['turnover-p2.png',2],['pay-equity-p1.png',3],['workforce-p1.png',0],['olist-filtered.png',1],['turnover-p1.png',2],['workforce-p3.png',0]];
@@ -230,8 +248,8 @@ addEventListener('pointermove',function(e){pupils.forEach(function(p){var r=p.pa
 if(!reduce)setInterval(function(){blob.classList.add('blink');setTimeout(function(){blob.classList.remove('blink')},140)},3800);
 function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(lang==='ar'?'وهج الكبيري':'Wahaj Alkebiri')+' | HR Data Analyst';
 document.querySelectorAll('[data-t]').forEach(function(el){el.innerHTML=t[el.getAttribute('data-t')]});
-document.getElementById('name').innerHTML='<span>'+t.name[0]+'</span> <span class="hl">'+t.name[1]+'</span>';
-var mq=t.marq.map(function(x){return '<span>'+esc(x)+'</span><em>✺</em>'}).join('');document.getElementById('marq').innerHTML='<div>'+mq+mq+mq+'</div>';
+document.getElementById('name').innerHTML='<span class="w1">'+SUN+t.name[0]+'</span> <span class="hl">'+t.name[1]+'</span>';
+document.getElementById('flow').innerHTML='<span class="flk">'+esc(t.flowH)+'</span><div class="fl">'+t.flow.map(function(f,i){return '<div class="st s'+i+'"><small dir="ltr">0'+(i+1)+'</small><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('<i class="ar" aria-hidden="true"></i>')+'</div>';
 document.getElementById('giant').textContent=t.giant;
 var L=document.getElementById('lang');L.textContent=lang==='ar'?'EN':'ع';L.setAttribute('aria-label',lang==='ar'?'English':'العربية');
 document.getElementById('exp').innerHTML=t.exp.map(function(r){return '<div class="row"><strong>'+esc(r[0])+'<small>'+esc(r[1])+'</small></strong><em>'+r[2]+'</em></div>'}).join('');
