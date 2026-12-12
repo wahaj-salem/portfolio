@@ -56,3 +56,6 @@ a{color:#2f6b4f}
 #ringArc{stroke:#1e3328}
 .ring svg circle:first-child{stroke:rgba(30,51,40,.12)}
 .sunmark svg{stroke:#e8896b}
+#sp stop{stop-color:#1e3328}
+#spLine{stroke:#1e3328}
+#spPeak{fill:#c4553a}
