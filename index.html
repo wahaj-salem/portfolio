@@ -5,277 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>وهج الكبيري | HR Data Analyst</title>
 <meta name="description" content="وهج الكبيري — أخصائية عمليات موارد بشرية ومحللة بيانات موارد بشرية: لوحات Power BI، تحليلات Python، وأتمتة العمليات.">
-<meta name="theme-color" content="#f9f3e7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 66'%3E%3Cg fill='none' stroke='%23c0362c' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M44 60a16 16 0 0 1 32 0'/%3E%3Cpath d='M60 34V8M38 40 22 22M82 40 98 22'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#d9e3c8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;700&family=Readex+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f9f3e7;--cream:#fffdf5;--text:#14213d;--muted:#4b5873;--line:#ddd2a6;--red:#c0362c;--ink:#14213d;--blue:#1f4e9c;--accent:#1f4e9c}
+:root{--sage:#d9e3c8;--sage2:#cbd8b5;--ink:#1e3328;--muted:#3f5547;--peach:#f4a285;--lav:#c4b5f4;--lime:#dff35e;--cream:#f7f5ee;--line:rgba(30,51,40,.16)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Readex Pro',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-background:radial-gradient(1000px 650px at 90% -10%,rgba(255,255,255,.9),transparent 60%),radial-gradient(900px 650px at -10% 105%,rgba(91,142,240,.12),transparent 60%),linear-gradient(162deg,#fffbf3 0%,#f9f3e7 50%,#f3e9d6 100%)}
-.bg::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(18deg);animation:sheen 9s ease-in-out infinite}
-.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.05}
-@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+html{scroll-behavior:smooth}
+body{background:var(--sage);color:var(--ink);font-family:'Readex Pro',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 24px 40px}
-header{display:flex;justify-content:flex-end;align-items:center;gap:10px}
-.sun{display:block;margin-bottom:-6px}
-.rays{transform-origin:60px 60px;animation:breathe 3.6s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
-.hbtns{display:flex;gap:8px;align-items:center}
-.pill{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;font:600 13px 'Readex Pro',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
-.pill.cream{background:var(--ink);color:#fff8de}
-.pill.ghost{background:transparent;color:var(--text);border-color:#cbbf8f}
-.lang{width:44px;justify-content:center;padding:0;font-family:'JetBrains Mono',monospace;font-size:13px}
-.lay{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"info" "work" "bub";gap:18px;margin-top:22px}
-.info{grid-area:info;display:flex;flex-direction:column;gap:12px;animation:up 1s cubic-bezier(.16,1,.3,1) both}
-@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-h1{font:700 44px/1.15 'Markazi Text',serif}
-.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted)}
-[dir=rtl] .mono{text-align:right}
-.role{font-size:14px;line-height:1.85}
-.lead{font-size:16px;font-weight:300;line-height:1.9;color:#2c3a58;max-width:460px}
-.stats{display:flex;gap:24px;padding-top:4px}
-.stats b{display:block;font:700 28px/1.2 'Markazi Text',serif;color:var(--red);direction:ltr}
-[dir=rtl] .stats b{text-align:right}
-.stats span{font-size:13px;color:var(--muted)}
-.work{grid-area:work;display:flex;flex-direction:column;align-items:center;gap:6px}
-.whead{display:flex;align-items:center;gap:12px;width:340px;max-width:100%}
-.whead h2{font:700 34px/1.2 'Markazi Text',serif}
-.whead i{flex:1;height:1px;background:var(--line)}
-.cluster{position:relative;width:340px;height:300px;touch-action:pan-y}
-.b{position:absolute;border-radius:999px;border:0;padding:0 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font:600 13px/1.35 'Readex Pro',sans-serif;background:var(--bc);color:var(--fc);box-shadow:0 12px 26px rgba(20,33,61,.22),inset 0 2px 0 rgba(255,255,255,.3);
-animation:drop .9s var(--d) cubic-bezier(.34,1.45,.64,1) both,bob var(--bob) calc(var(--d) + .9s) ease-in-out infinite}
-.b.big{font-size:14px}
-.b{transition:scale .55s cubic-bezier(.34,1.56,.64,1),opacity .35s,filter .35s}
-.b .lbl{position:relative;transition:opacity .25s}
-.portal{position:absolute;inset:0;border-radius:999px;overflow:hidden;opacity:0;transform:scale(1.6);transition:opacity .35s ease,transform .6s cubic-bezier(.16,1,.3,1);background:#fffdf5 no-repeat;background-size:300% auto;background-position:calc(50% + var(--px,0) * -40%) calc(30% + var(--py,0) * -40%);display:flex;align-items:center;justify-content:center;gap:3px;font-size:9px;font-weight:600;color:#14213d}
-.portal .chip{padding:4px 6px}
-.portal::after{content:"";position:absolute;inset:0;border-radius:999px;box-shadow:inset 0 0 0 4px var(--bc),inset 0 0 34px 10px rgba(20,33,61,.55)}
-.b.hov{scale:1.45;z-index:5}
-.b.hov .portal{opacity:1;transform:scale(1)}
-.b.hov .lbl{opacity:0}
-.cluster.hovering .b:not(.hov){opacity:.4;filter:blur(1.5px)}
-.ptag{position:absolute;left:50%;bottom:-30px;translate:-50% 0;white-space:nowrap;padding:3px 9px;border-radius:999px;background:var(--ink);color:#fff8de;font-size:9px;opacity:0;transition:opacity .3s .15s;pointer-events:none}
-.b.hov .ptag{opacity:1}
-.b.lft .ptag{left:0;translate:0 0}
-.b:hover{z-index:3}
-.b.press{animation:press .45s cubic-bezier(.34,1.56,.64,1) both}
-.b .rg{position:absolute;inset:0;border-radius:999px;opacity:0;pointer-events:none}
-.b.press .rg{animation:ripple .9s cubic-bezier(.2,.7,.3,1) both}
-.b.press .rg:nth-child(2){animation-delay:.12s}.b.press .rg:nth-child(3){animation-delay:.24s}
-@keyframes drop{0%{transform:translateY(-460px);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes press{0%{transform:scale(1)}35%{transform:scale(.88)}100%{transform:scale(1.08)}}
-@keyframes ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.hint{width:340px;max-width:100%;font-size:14px;color:var(--muted)}
-.chip{padding:6px 9px;border-radius:999px}
-.bubs{grid-area:bub;display:flex;justify-content:flex-end}
-.bubs div{position:relative;width:210px;height:150px}
-.bb{position:absolute;border:0;border-radius:999px;cursor:pointer;font:700 22px 'Markazi Text',serif;box-shadow:0 16px 36px rgba(20,33,61,.22),inset 0 2px 0 rgba(255,255,255,.35);animation:bob 5s ease-in-out infinite}
-.bb.about{left:0;bottom:0;width:132px;height:132px;background:var(--ink);color:#fff8de}
-.bb.res{right:0;top:0;width:98px;height:98px;background:var(--red);color:#fff;font-size:18px;animation-duration:6s;animation-delay:1s}
-footer{margin-top:28px;font-size:12px;color:var(--muted)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.sheet{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--cream);color:var(--ink);clip-path:circle(0% at var(--x,50%) var(--y,50%));visibility:hidden;transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s linear .85s}
-.sheet.open{clip-path:circle(150% at var(--x,50%) var(--y,50%));visibility:visible;transition:clip-path .85s cubic-bezier(.76,0,.24,1),visibility 0s}
-.sin{max-width:720px;margin:0 auto;padding:18px 24px 64px;display:flex;flex-direction:column;gap:22px}
-.stop{display:flex;justify-content:space-between;align-items:center}
-.kick{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#56627a}
-.x{width:52px;height:52px;border-radius:999px;border:0;background:var(--ink);color:#fff8de;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.x:focus-visible{outline-color:var(--ink)}
-.sheet h2{font:700 40px/1.25 'Markazi Text',serif}
-.tag{font-size:13px;color:var(--accent)}
-.shot{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px rgba(20,33,61,.2)}
-.kpi{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid #e7e1cc;border-bottom:1px solid #e7e1cc}
-.kpi b{flex:none;font:700 46px 'Markazi Text',serif;color:var(--red);direction:ltr}
-.kpi span{font-size:15px;line-height:1.9}
-.det{font-size:16px;font-weight:300;line-height:2}
-.go{align-self:flex-start;min-height:54px;display:inline-flex;align-items:center;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff8de;font-size:15px;font-weight:600;text-decoration:none}
-.go.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.story{background:var(--ink);color:#fff8de;border-radius:30px;padding:22px 18px;display:flex;flex-direction:column;gap:16px}
-.story .tg{display:flex;gap:8px}
-.story .tg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #fff8de;background:transparent;color:#fff8de;font:400 13px 'Readex Pro',sans-serif;cursor:pointer}
-.story .tg button[aria-pressed=true]{background:#fff8de;color:var(--ink)}
-.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
-.dots i{display:block;aspect-ratio:1;border-radius:999px;background:#2b3c62;transition:background .45s}
-.dots i.on{background:#5b8ef0}
-.story .res{display:flex;align-items:baseline;gap:12px}
-.story .res b{font:700 44px 'Markazi Text',serif;color:#ff8a80;direction:ltr}
-.story .res span{font-size:14px;line-height:1.8;color:#d6deee}
-.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #e7e1cc}
-.row:last-child{border-bottom:0}
-.row strong{font-size:15px;font-weight:600}.row small{display:block;font-weight:300;color:#56627a;font-size:13px}
-.row em{flex:none;font:normal 12px 'JetBrains Mono',monospace;color:var(--accent);direction:ltr}
-.tk{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid #e7e1cc}
-.tk:last-child{border-bottom:1px solid #e7e1cc}
-.tk span{font-size:12px;color:var(--accent)}.tk p{font-size:15px;line-height:1.8}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e7e1cc;border-bottom:1px solid #e7e1cc}
-.grid3 div{padding:16px 10px;display:flex;flex-direction:column;gap:4px}
-.grid3 div+div{border-inline-start:1px solid #e7e1cc}
-.grid3 b{font:700 30px 'Markazi Text',serif;color:var(--accent);direction:ltr}
-[dir=rtl] .grid3 b{text-align:right}
-.grid3 span{font-size:12px;color:#56627a}
-.paper{display:flex;gap:18px;padding:20px 0;border-top:1px solid #e7e1cc}
-.paper .yr{flex:none;width:58px;font:700 22px 'Markazi Text',serif;color:var(--accent)}
-.paper div{display:flex;flex-direction:column;gap:8px}
-.paper strong{font-size:16px;font-weight:600;line-height:1.75}
-.paper small{font-size:12px;color:#56627a;direction:ltr}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.serif{font-family:'Markazi Text',serif}
+/* header */
+.nav{position:sticky;top:12px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1160px;margin:12px auto 0;padding:0 16px}
+.logo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--cream);box-shadow:0 6px 20px rgba(30,51,40,.10);font:700 20px 'Markazi Text',serif;text-decoration:none}
+.menu{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--ink);box-shadow:0 10px 30px rgba(30,51,40,.25)}
+.menu a{padding:8px 13px;border-radius:999px;color:#e9efe0;text-decoration:none;font-size:13px;transition:background .25s}
+.menu a:hover{background:rgba(255,255,255,.12)}
+.tools{display:flex;gap:6px;align-items:center}
+.lang{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:13px 'JetBrains Mono',monospace;cursor:pointer}
+.cv{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;background:var(--ink);color:#f7f5ee;text-decoration:none;font-size:13px;font-weight:600}
+[dir=rtl] .cv{padding:0 16px 0 6px}
+.cv i{width:30px;height:30px;border-radius:999px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-style:normal;transition:transform .3s}
+.cv:hover i{transform:rotate(45deg)}
+@media (max-width:720px){.menu{display:none}}
+/* hero */
+.hero{max-width:1160px;margin:0 auto;padding:56px 20px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero h1{font:700 clamp(48px,11vw,120px)/1 'Markazi Text',serif;letter-spacing:-.01em}
+.hero h1 span{display:inline-block;animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(40%) rotate(4deg)}to{opacity:1;transform:none}}
+.hero p{max-width:560px;font-size:16px;font-weight:300;line-height:1.9;color:var(--muted)}
+.role{font-size:14px;line-height:1.8}
+/* cylinder */
+.stage{position:relative;height:440px;margin-top:10px;perspective:1300px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.ring{position:absolute;left:50%;top:var(--t);width:0;height:0;transform-style:preserve-3d}
+.card{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:0;padding:0;cursor:pointer;background:var(--cream);box-shadow:0 18px 40px -18px rgba(30,51,40,.45)}
+.card img{width:100%;height:calc(100% - 24px);object-fit:cover;object-position:top;display:block;pointer-events:none}
+.card .cap{display:block;height:24px;line-height:24px;padding:0 10px;font-size:10.5px;font-weight:600;color:var(--ink);background:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.art{width:100%;height:calc(100% - 24px);display:flex;align-items:center;justify-content:center;gap:6px;background:var(--lime);font-size:12px;font-weight:600;color:var(--ink)}
+.art b{padding:5px 9px;border-radius:999px;border:1.5px dashed var(--ink);font-weight:600}
+.art b+b{border:0;background:var(--ink);color:var(--lime)}
+.hint{text-align:center;margin-top:4px}
+/* about: floating cards */
+section{max-width:1160px;margin:0 auto;padding:110px 20px 0}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kicker i{flex:1;height:1px;background:var(--line)}
+h2{font:700 clamp(40px,7vw,72px)/1.05 'Markazi Text',serif}
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.about p.big{font-size:clamp(18px,2.4vw,22px);font-weight:300;line-height:1.9;max-width:620px}
+.float{position:relative;height:420px;perspective:1000px}
+.fc{position:absolute;width:190px;padding:18px;border-radius:20px;box-shadow:0 30px 60px -25px rgba(30,51,40,.5);transform-style:preserve-3d;transition:transform .2s ease-out;animation:drift var(--dur) ease-in-out infinite alternate}
+.fc b{display:block;font:700 54px/1 'Markazi Text',serif;direction:ltr}
+[dir=rtl] .fc b{text-align:right}
+.fc span{display:block;margin-top:8px;font-size:13px;line-height:1.6}
+.fc small{display:block;margin-bottom:10px}
+@keyframes drift{from{translate:0 0;rotate:var(--r1)}to{translate:0 -16px;rotate:var(--r2)}}
+.f1{background:var(--lime);left:50%;top:10px;--dur:5s;--r1:-6deg;--r2:-3deg}
+.f2{background:var(--lav);left:4%;top:70px;--dur:6s;--r1:4deg;--r2:7deg}
+.f3{background:var(--peach);left:54%;top:215px;--dur:5.5s;--r1:-3deg;--r2:2deg}
+.f4{background:var(--ink);color:#f7f5ee;left:8%;top:255px;width:210px;--dur:7s;--r1:3deg;--r2:-2deg}
+.f4 .mono{color:#b9c8ad}
+@media (max-width:720px){.float{height:540px}.fc{width:160px}.fc b{font-size:44px}.f1{left:50%;top:0}.f2{left:2%;top:90px}.f3{left:50%;top:250px}.f4{left:2%;top:340px;width:170px}}
+@media (min-width:980px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.rows{margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row strong{font-size:16px;font-weight:600}.row small{display:block;font-weight:300;color:var(--muted);font-size:13px}
+.row em{flex:none;font:normal 12px 'JetBrains Mono',monospace;direction:ltr}
+.tk{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tk span{padding:8px 14px;border-radius:999px;background:var(--cream);font-size:13px;direction:ltr}
+/* research */
+.paper{display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--line);transition:padding .35s cubic-bezier(.16,1,.3,1),background .35s}
+.paper:hover{background:rgba(247,245,238,.5);padding-inline:14px;border-radius:16px}
+.paper .yr{font:700 28px 'Markazi Text',serif}
+.paper strong{display:block;font-size:17px;font-weight:600;line-height:1.7}
+.paper small{display:block;margin:4px 0 10px;font-size:12px;color:var(--muted);direction:ltr}
 [dir=rtl] .paper small{text-align:right}
-.badge{align-self:flex-start;padding:5px 14px;border-radius:999px;border:1px solid #c3c9d6;font-size:12px}
-.badge.lead{background:var(--accent);border-color:var(--accent);color:#fff}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-@media (min-width:900px){
-.lay{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"info work" "bub work";column-gap:64px;align-items:center;min-height:640px}
-.bubs{justify-content:flex-start}
-h1{font-size:68px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--ink);font-size:12px}
+.badge.lead{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#f7f5ee;text-decoration:none;font-size:14px;font-weight:600;margin-top:18px}
+/* contact: blob */
+.contact{margin-top:110px;background:var(--sage2);border-radius:36px 36px 0 0;overflow:hidden;position:relative;padding:70px 20px 0;text-align:center}
+.contact h2{margin-bottom:8px}
+.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:2}
+.links a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:var(--cream);text-decoration:none;font-size:14px}
+.blob{position:relative;width:min(560px,92vw);height:300px;margin:40px auto 0;border-radius:50% 50% 0 0/62% 55% 0 0;background:radial-gradient(circle at 40% 30%,#ffd0bd,#f4a285 55%,#e8896b);box-shadow:inset 0 20px 40px rgba(255,255,255,.35);animation:wob 6s ease-in-out infinite}
+@keyframes wob{0%,100%{border-radius:50% 50% 0 0/62% 55% 0 0}50%{border-radius:46% 54% 0 0/58% 62% 0 0}}
+.eyes{position:absolute;left:50%;top:38%;transform:translateX(-50%);display:flex;gap:14px}
+.eye{width:54px;height:40px;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+.eye::before{content:"";position:absolute;inset:0 0 auto 0;height:42%;background:#f0997b;border-radius:0 0 50% 50%;z-index:2;transition:height .12s}
+.blink .eye::before{height:100%}
+.pupil{position:absolute;left:50%;top:55%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#1b1b1b;transition:transform .08s linear}
+.email{position:absolute;left:0;right:0;bottom:26px;font:14px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--ink);text-decoration:none}
+.giant{background:var(--ink);color:var(--sage);text-align:center;padding:26px 12px 18px;overflow:hidden}
+.giant div{font:700 clamp(64px,17vw,230px)/1.15 'Markazi Text',serif;white-space:nowrap;letter-spacing:-.02em}
+.giant p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1160px;margin:16px auto 0;font-size:12px;color:#b9c8ad}
+#curtain{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--ink);clip-path:circle(0% at 50% 50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><svg class="grain"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg></div>
-<div class="wrap">
-<header class="hdr">
-<div class="hbtns">
-<button class="pill ghost lang" id="lang" type="button" aria-label="English">EN</button>
-<a class="pill cream" href="Wahaj-Alkebiri-CV.pdf" download><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span data-t="cv"></span></a>
-</div>
-</header>
-<main class="lay">
-<section class="info">
-<svg class="sun" width="84" height="46" viewBox="0 0 120 66" fill="none" stroke="#c0362c" stroke-width="5" stroke-linecap="round" role="img" aria-label="Wahaj"><g class="rays"><line x1="81.7" y1="56.2" x2="111.2" y2="51.0"/><line x1="79.1" y1="49.0" x2="94.6" y2="40.0"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60.0" y1="38.0" x2="60.0" y2="8.0"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49.0" x2="25.4" y2="40.0"/><line x1="38.3" y1="56.2" x2="8.8" y2="51.0"/></g><path d="M44 60a16 16 0 0 1 32 0"/></svg>
-<h1 data-t="name"></h1>
+<nav class="nav">
+<a class="logo" href="#top" aria-label="Wahaj"><svg width="34" height="19" viewBox="0 0 120 66" fill="none" stroke="#e8896b" stroke-width="7" stroke-linecap="round" aria-hidden="true"><line x1="81.7" y1="56.2" x2="111.2" y2="51.0"/><line x1="79.1" y1="49.0" x2="94.6" y2="40.0"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60.0" y1="38.0" x2="60.0" y2="8.0"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49.0" x2="25.4" y2="40.0"/><line x1="38.3" y1="56.2" x2="8.8" y2="51.0"/><path d="M44 60a16 16 0 0 1 32 0"/></svg><span data-t="short"></span></a>
+<div class="menu"><a href="#work" data-t="m1"></a><a href="#about" data-t="m2"></a><a href="#research" data-t="m3"></a><a href="#contact" data-t="m4"></a></div>
+<div class="tools"><button class="lang" id="lang" type="button"></button><a class="cv" href="Wahaj-Alkebiri-CV.pdf" download><span data-t="cv"></span><i aria-hidden="true">↗</i></a></div>
+</nav>
+<header class="hero" id="top">
 <span class="mono" dir="ltr">HR DATA ANALYST · PEOPLE ANALYTICS</span>
+<h1 id="name"></h1>
 <p class="role" data-t="role"></p>
-<p class="lead" data-t="lead"></p>
-<div class="stats">
-<div><b id="c1">+0</b><span data-t="s1"></span></div>
-<div><b id="c2">0%</b><span data-t="s2"></span></div>
-<div><b id="c3">0</b><span data-t="s3"></span></div>
+<p data-t="lead"></p>
+</header>
+<div id="work">
+<div class="stage" id="stage" role="region" aria-roledescription="carousel"></div>
+<p class="hint mono" data-t="hint"></p>
+</div>
+<section id="about">
+<div class="kicker"><span class="mono" dir="ltr">01 — ABOUT</span><i></i></div>
+<div class="about">
+<div>
+<h2 data-t="aboutH"></h2>
+<p class="big" style="margin-top:18px" data-t="aboutP"></p>
+<div class="rows" id="exp" style="margin-top:28px"></div>
+<div class="tk"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Pandas</span><span>Excel</span><span>Streamlit</span><span>Machine Learning</span></div>
+</div>
+<div class="float" id="float">
+<div class="fc f1"><small class="mono" dir="ltr">PAYROLL</small><b>+1,600</b><span data-t="s1"></span></div>
+<div class="fc f2"><small class="mono" dir="ltr">AUTOMATION</small><b>70%</b><span data-t="s2"></span></div>
+<div class="fc f3"><small class="mono" dir="ltr">RESEARCH</small><b>4</b><span data-t="s3"></span></div>
+<div class="fc f4"><small class="mono" dir="ltr">EXPERIENCE</small><b>3</b><span data-t="s4"></span></div>
+</div>
 </div>
 </section>
-<section class="work" aria-labelledby="wh">
-<div class="whead"><h2 id="wh" data-t="projects"></h2><i aria-hidden="true"></i><span class="mono" dir="ltr">05</span></div>
-<div class="cluster" id="cluster">
-</div>
-<p class="hint" data-t="hint"></p>
+<section id="research">
+<div class="kicker"><span class="mono" dir="ltr">02 — RESEARCH</span><i></i></div>
+<h2 data-t="resH" style="margin-bottom:22px"></h2>
+<div id="papers"></div>
+<a class="pill" href="https://www.researchgate.net/profile/Wahaj-Alkebiri" target="_blank" rel="noopener">ResearchGate ↗</a>
 </section>
-<div class="bubs"><div>
-<button class="bb about" type="button" data-open="about" data-t="about"></button>
-<button class="bb res" type="button" data-open="research" data-t="research"></button>
-</div></div>
-</main>
-<footer>© 2026 <span data-t="name"></span></footer>
-</div>
-<div id="curtain" aria-hidden="true" style="position:fixed;inset:0;z-index:60;pointer-events:none;clip-path:circle(0% at 50% 50%);transition:clip-path .7s cubic-bezier(.76,0,.24,1)"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
-<div class="sin">
-<div class="stop"><span class="kick" id="kick" dir="ltr"></span><button class="x" id="close" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div id="sbody"></div>
-</div>
-</div>
+<footer class="contact" id="contact">
+<span class="mono" dir="ltr">03 — CONTACT</span>
+<h2 data-t="contactH"></h2>
+<div class="links"><a href="mailto:whjalghamdi@gmail.com">whjalghamdi@gmail.com</a><a href="https://www.linkedin.com/in/wahaj-alkebiri-15664a189" target="_blank" rel="noopener">LinkedIn ↗</a><a href="Wahaj-Alkebiri-CV.pdf" download data-t="cv"></a></div>
+<div class="blob" id="blob"><div class="eyes" aria-hidden="true"><div class="eye"><span class="pupil"></span></div><div class="eye"><span class="pupil"></span></div></div><a class="email" href="mailto:whjalghamdi@gmail.com" dir="ltr">WHJALGHAMDI@GMAIL.COM</a></div>
+</footer>
+<div class="giant"><div id="giant"></div><p><span>© 2026</span><span dir="ltr">HR DATA ANALYST · SAUDI ARABIA</span></p></div>
+<div id="curtain" aria-hidden="true"></div>
 <script>
 (function(){
-var T={
-ar:{name:'وهج الكبيري',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية · آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحوّل بيانات الموارد البشرية إلى مؤشرات واضحة تدعم القرار، بين الرواتب ولوحات Power BI والأتمتة.',s1:'موظف في الرواتب',s2:'أسرع بالأتمتة',s3:'أبحاث منشورة',projects:'مشاريعي',hint:'اضغط على أي فقاعة لفتح المشروع',about:'عني',research:'أبحاثي',close:'إغلاق',visit:'زيارة المشروع',tryApp:'تجربة التطبيق',open:'فتح مشروع ',
-storyQ:'ما نصيب نهاية الأسبوع من العمل الإضافي؟',hours:'من الساعات',cost:'من التكلفة',noteH:'من ساعات العمل الإضافي تقع في نهاية الأسبوع',noteC:'من تكلفة العمل الإضافي تذهب لنهاية الأسبوع',sheet:'كشف',
-aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',
-g1:'موظف في مسيّر الرواتب',g2:'أسرع بعد أتمتة الإضافي',g3:'أبحاث محكّمة منشورة',
+var T={ar:{short:'وهج',name:['وهج','الكبيري'],m1:'المشاريع',m2:'عني',m3:'الأبحاث',m4:'تواصل',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية · آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحوّل بيانات الموارد البشرية إلى مؤشرات واضحة تدعم القرار، بين الرواتب ولوحات Power BI والأتمتة.',hint:'اسحب لتدوير المشاريع · اضغط لفتح المشروع',aboutH:'خبرة تشغيلية بعين تحليلية',aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',s1:'موظف في مسيّر الرواتب',s2:'أسرع بعد أتمتة إدخال الإضافي',s3:'أبحاث محكّمة منشورة',s4:'سنوات في عمليات الموارد البشرية',resH:'أبحاثي',contactH:'لنتحدث',giant:'وهج الكبيري',
 exp:[['أخصائية عمليات موارد بشرية','شركة آل طاوي للتشييد والبناء','2023 — NOW'],['ماجستير علوم وهندسة الحاسب','جامعة جدة','2025'],['بكالوريوس علوم الحاسب','جامعة بيشة','2019']],
-tools:[['ذكاء الأعمال','Power BI · DAX · Power Query · Advanced Excel'],['البرمجة وتعلّم الآلة','Python · Pandas · NumPy · CNN · MLP'],['الموارد البشرية','الرواتب · استقطاعات التأمينات · مكافأة نهاية الخدمة · قوى · Qawsi']],
-lead1:'الباحثة الأولى',co:'باحثة مشاركة',
-papers:['التنبؤ بعدد الأعطال في البرمجيات بالتعلّم العميق','نموذج تنبؤي لنظام توصية سياحي ذكي','التنبؤ بانتشار الأخبار الزائفة العربية','تطبيق لاستخلاص بيانات المجلات العلمية'],
-p:[
-['القوى العاملة','Power BI · DAX','لوحة معلومات القوى العاملة','من تكلفة العمل الإضافي تذهب لساعات نهاية الأسبوع، مع أنها ثلث الساعات فقط.','لوحة تشغيلية من ثلاث صفحات تقيس الغياب والعمل الإضافي والخصومات على مدى اثني عشر شهرًا، مبنية على بيانات 1,000 موظف و10,744 سجل حضور شهري.'],
-['مبيعات Olist','Power BI · تحليل مبيعات','لوحة مبيعات متجر Olist','من الطلبات تصل في موعدها، لكن 3% فقط من العملاء يعودون للشراء.','بيانات حقيقية لحوالي 100 ألف طلب من متجر Olist البرازيلي بين 2016 و2018، في نموذج بيانات من ثمانية جداول مرتبطة.'],
-['دوران الموظفين','Power BI · Python','تحليل دوران الموظفين','موظف في بيانات تكشف اتجاهات المغادرة عبر السنوات والفئات الأكثر تأثرًا.','نُظّفت البيانات بـPython، ثم بُنيت اللوحة في Power BI لدعم قرارات الاحتفاظ بالكفاءات.'],
-['عدالة الرواتب','Power BI · إحصاء وصفي','تحليل عدالة الرواتب','فجوة خام بين الجنسين، تنكمش إلى 3–19% داخل الدرجة الوظيفية الواحدة.','مبني على بيانات تركيبية لـ420 موظفًا لأغراض التعلّم، ويفصل بين مشكلة توزيع الوظائف ومشكلة الأجر نفسه.'],
-['أتمتة الإضافي','Streamlit · Claude API','أتمتة إدخال ساعات العمل الإضافي','أسرع في معالجة بيانات العمل الإضافي بعد الأتمتة.','تطبيق ويب يحوّل صور كشوف العمل الإضافي المكتوبة بخط اليد إلى ملف Excel: تُرفع الصور أو ملف PDF فيقرأها Claude، ثم يُراجَع الجدول ويُعدَّل ويُنزَّل.']]},
-en:{name:'Wahaj Alkebiri',cv:'Résumé',role:'HR Operations Specialist · Al-Tawi Construction Company<br>MSc Computer Science &amp; Engineering · University of Jeddah',lead:'I turn HR data into clear, decision-ready indicators — across payroll, Power BI dashboards and automation.',s1:'employees on payroll',s2:'faster with automation',s3:'published papers',projects:'Projects',hint:'Tap any bubble to open the project',about:'About',research:'Research',close:'Close',visit:'Visit project',tryApp:'Try the app',open:'Open project: ',
-storyQ:'What share of overtime falls on weekends?',hours:'Of hours',cost:'Of cost',noteH:'of overtime hours fall on weekends',noteC:'of overtime cost goes to weekends',sheet:'Sheet',
-aboutP:'HR Operations Specialist with three years of experience. I manage payroll for 1,600+ employees and build Power BI dashboards and Python analyses that turn operational HR data into decision-ready indicators.',
-g1:'employees on payroll',g2:'faster after overtime automation',g3:'peer-reviewed papers',
+lead1:'الباحثة الأولى',co:'باحثة مشاركة',papers:['التنبؤ بعدد الأعطال في البرمجيات بالتعلّم العميق','نموذج تنبؤي لنظام توصية سياحي ذكي','التنبؤ بانتشار الأخبار الزائفة العربية','تطبيق لاستخلاص بيانات المجلات العلمية'],
+p:['لوحة معلومات القوى العاملة','لوحة مبيعات متجر Olist','تحليل دوران الموظفين','تحليل عدالة الرواتب','أتمتة إدخال الإضافي'],sheet:'كشف'},
+en:{short:'Wahaj',name:['Wahaj','Alkebiri'],m1:'Projects',m2:'About',m3:'Research',m4:'Contact',cv:'Résumé',role:'HR Operations Specialist · Al-Tawi Construction Company<br>MSc Computer Science &amp; Engineering · University of Jeddah',lead:'I turn HR data into clear, decision-ready indicators — across payroll, Power BI dashboards and automation.',hint:'Drag to spin the projects · tap to open one',aboutH:'Operational HR, analytical eye',aboutP:'HR Operations Specialist with three years of experience. I manage payroll for 1,600+ employees and build Power BI dashboards and Python analyses that turn HR data into decision-ready indicators.',s1:'employees on payroll',s2:'faster overtime processing after automation',s3:'peer-reviewed papers',s4:'years in HR operations',resH:'Research',contactH:"Let's talk",giant:'Wahaj Alkebiri',
 exp:[['HR Operations Specialist','Al-Tawi Construction Company','2023 — NOW'],['MSc Computer Science & Engineering','University of Jeddah','2025'],['BSc Computer Science','University of Bisha','2019']],
-tools:[['Business Intelligence','Power BI · DAX · Power Query · Advanced Excel'],['Programming & Machine Learning','Python · Pandas · NumPy · CNN · MLP'],['HR Domain','Payroll · GOSI deductions · End-of-service benefits · Qiwa · Qawsi']],
-lead1:'First author',co:'Co-author',
-papers:['Predicting the Number of Software Faults using Deep Learning','Machine Learning Predictive Model for an Intelligent Tourism Recommendation System','Multi-scale Machine Learning Prediction of the Spread of Arabic Online Fake News','Web Scraper Application for Extracting Scientific Journals Data'],
-p:[
-['Workforce','Power BI · DAX','HR Workforce Dashboard','of overtime cost goes to weekend hours — though they are only a third of the hours.','A three-page operational dashboard tracking absence, overtime and deductions over twelve months, built on data for 1,000 employees and 10,744 monthly attendance records.'],
-['Olist Sales','Power BI · Sales analysis','Olist E-Commerce Sales Dashboard','of orders arrive on time, yet only 3% of customers buy again.','Real data on about 100,000 orders from the Brazilian Olist store (2016–2018), in a data model of eight related tables.'],
-['Turnover','Power BI · Python','Employee Turnover Analysis','employees in data revealing exit trends over the years and the most affected groups.','Data cleaned in Python, then a Power BI dashboard built to support talent-retention decisions.'],
-['Pay Equity','Power BI · Descriptive statistics','Pay Equity Analysis','raw gender gap, shrinking to 3–19% within the same job grade.','Built on synthetic data for 420 employees for learning purposes; it separates a job-distribution problem from a pay problem.'],
-['Overtime Automation','Streamlit · Claude API','HR Overtime Entry Agent','faster overtime data processing after automation.','A web app that turns photos of handwritten overtime sheets into an Excel file: upload images or a PDF, Claude reads them, then review, edit and download the table.']]}
-};
-var P=[
-{img:'workforce-p2.png',badge:'41%',href:'workforce-dashboard.html',story:true,spot:[72,78,118],bc:"#1f4e9c",fc:"#ffffff"},
-{img:'olist-dashboard.png',badge:'93%',href:'olist-sales.html',spot:[186,52,80],bc:"#c9dbfa",fc:"#14213d"},
-{img:'turnover-p1.png',badge:'+3,700',href:'altawi-turnover.html',spot:[280,118,96],bc:"#5b8ef0",fc:"#14213d"},
-{img:'pay-equity-p1.png',badge:'25%',href:'pay-equity.html',spot:[172,170,88],bc:"#9cbcf5",fc:"#14213d"},
-{img:'',badge:'70%',href:'overtime-agent.html',spot:[78,226,104],bc:"#2f6fd6",fc:"#ffffff"}];
+lead1:'First author',co:'Co-author',papers:['Predicting the Number of Software Faults using Deep Learning','Machine Learning Predictive Model for an Intelligent Tourism Recommendation System','Multi-scale Machine Learning Prediction of the Spread of Arabic Online Fake News','Web Scraper Application for Extracting Scientific Journals Data'],
+p:['HR Workforce Dashboard','Olist Sales Dashboard','Employee Turnover Analysis','Pay Equity Analysis','Overtime Entry Automation'],sheet:'Sheet'}};
+var HREF=['workforce-dashboard.html','olist-sales.html','altawi-turnover.html','pay-equity.html','overtime-agent.html'];
+var R1=[['workforce-p1.png',0],['olist-dashboard.png',1],['turnover-p1.png',2],['pay-equity-p1.png',3],['',4],['workforce-p2.png',0],['olist-filtered.png',1],['turnover-p2.png',2],['pay-equity-p2.png',3],['workforce-p3.png',0]];
+var R2=[['pay-equity-p3.png',3],['',4],['workforce-p2.png',0],['olist-dashboard.png',1],['turnover-p2.png',2],['pay-equity-p1.png',3],['workforce-p1.png',0],['olist-filtered.png',1],['turnover-p1.png',2],['workforce-p3.png',0]];
 var PAPERS=[['2024','Engineering, Technology & Applied Science Research',1],['2025','Journal of Applied Research and Technology',0],['2022','Postmodern Openings · Web of Science',0],['2021','NGIS 2021 · Workshop Paper',0]];
 var lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
-var qs=/[?&]lang=(en|ar)/.exec(location.search);if(qs){lang=qs[1];try{localStorage.setItem('lang',lang)}catch(e){}}
-var cluster=document.getElementById('cluster'),sheet=document.getElementById('sheet'),sbody=document.getElementById('sbody'),kick=document.getElementById('kick'),closeB=document.getElementById('close');
-var bubbles=[],mode=null,idx=0,cost=false,lastFocus=null;
-var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-P.forEach(function(p,i){
-var b=document.createElement('button');b.type='button';b.className='b'+(p.spot[2]>95?' big':'')+(p.spot[0]<120?' lft':'');
-var s=p.spot;b.style.cssText='left:'+(s[0]-s[2]/2)+'px;top:'+(s[1]-s[2]/2)+'px;width:'+s[2]+'px;height:'+s[2]+'px;--d:'+(i*.12)+'s;--bob:'+(5+i*.6)+'s;--bc:'+p.bc+';--fc:'+p.fc;
-b.innerHTML='<span class="rg" style="border:2px solid #c0362c"></span><span class="rg" style="border:1.5px solid #1f4e9c"></span><span class="rg" style="border:1px solid #c0362c"></span><span class="portal" aria-hidden="true"></span><span class="lbl"></span><span class="ptag" aria-hidden="true"></span>';
-var po=b.querySelector('.portal');if(p.img)po.style.backgroundImage='url('+p.img+')';else po.innerHTML='<span class="chip" style="border:1.5px dashed #14213d">'+esc(T.ar.sheet)+'</span><span style="color:#c0362c">←</span><span class="chip" style="background:#14213d;color:#fff8de">Excel</span>';
-b.addEventListener('pointermove',function(e){showLens(i,e)});
-b.addEventListener('pointerleave',hideLens);b.addEventListener('pointercancel',hideLens);
-b.addEventListener('click',function(e){hideLens();b.classList.remove('press');void b.offsetWidth;b.classList.add('press');var r=b.getBoundingClientRect();setTimeout(function(){go(i,r.left+r.width/2,r.top+r.height/2)},420)});
-cluster.appendChild(b);bubbles.push(b)});
-function go(i,x,y){var c=document.getElementById('curtain'),p=P[i];c.style.transition='none';c.style.background=p.bc;c.style.clipPath='circle(0% at '+x+'px '+y+'px)';void c.offsetWidth;c.style.transition='clip-path .7s cubic-bezier(.76,0,.24,1)';c.style.clipPath='circle(150% at '+x+'px '+y+'px)';setTimeout(function(){location.href=lang==='en'?p.href.replace('.html','-en.html'):p.href},650)}
-window.addEventListener('pageshow',function(){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at 50% 50%)';bubbles.forEach(function(b){b.classList.remove('press')});hideLens()});
-function showLens(i,e){var b=bubbles[i],r=b.getBoundingClientRect();
-b.style.setProperty('--px',(((e.clientX-r.left)/r.width)-.5).toFixed(3));b.style.setProperty('--py',(((e.clientY-r.top)/r.height)-.5).toFixed(3));
-if(!b.classList.contains('hov')){bubbles.forEach(function(o){o.classList.remove('hov')});b.classList.add('hov');cluster.classList.add('hovering')}}
-function hideLens(){bubbles.forEach(function(o){o.classList.remove('hov')});cluster.classList.remove('hovering')}
-function count(){var t0=performance.now();function f(t){var x=Math.min(1,(t-t0)/1500),k=1-Math.pow(1-x,3);
-document.getElementById('c1').textContent='+'+Math.round(1600*k).toLocaleString('en-US');document.getElementById('c2').textContent=Math.round(70*k)+'%';document.getElementById('c3').textContent=Math.round(4*k);
-if(x<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-document.title=(lang==='ar'?'وهج الكبيري':'Wahaj Alkebiri')+' | HR Data Analyst';
+var qs=/[?&]lang=(en|ar)/.exec(location.search);if(qs)lang=qs[1];
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var stage=document.getElementById('stage'),rings=[],cards=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function build(){stage.innerHTML='';rings=[];cards=[];var mob=innerWidth<720,w=mob?150:200,h=mob?116:146,gap=8,n=10,R=Math.round((w+gap)*n/(2*Math.PI));
+stage.style.height=(mob?370:500)+'px';
+[R1,R2].forEach(function(row,ri){var ring=document.createElement('div');ring.className='ring';ring.style.cssText='--w:'+w+'px;--h:'+h+'px;--t:'+(ri?(mob?240:320):(mob?110:150))+'px';
+row.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='card';b.dataset.p=c[1];
+b.style.transform='rotateY('+(i*360/n)+'deg) translateZ('+R+'px)';
+b.innerHTML=(c[0]?'<img src="'+c[0]+'" alt="" loading="lazy">':'<div class="art"><b class="sh"></b><span>→</span><b>Excel</b></div>')+'<span class="cap"></span>';
+b.addEventListener('click',function(e){if(dragged)return;open(+b.dataset.p,e.clientX,e.clientY)});ring.appendChild(b);cards.push(b)});
+stage.appendChild(ring);rings.push(ring)});label()}
+function label(){var t=T[lang];cards.forEach(function(b){var p=+b.dataset.p;b.setAttribute('aria-label',t.p[p]);b.querySelector('.cap').textContent=t.p[p];var sh=b.querySelector('.sh');if(sh)sh.textContent=t.sheet})}
+var rot=0,vel=reduce?0:-.08,dragging=false,dragged=false,lx=0,last=0;
+function tick(){if(!dragging){rot+=vel;vel+=((reduce?0:-.08)-vel)*.02}
+rings[0]&&(rings[0].style.transform='rotateX(-6deg) rotateY('+rot+'deg)');rings[1]&&(rings[1].style.transform='rotateX(-6deg) rotateY('+(-rot*0.8+18)+'deg)');requestAnimationFrame(tick)}
+stage.addEventListener('pointerdown',function(e){dragging=true;dragged=false;lx=e.clientX;last=performance.now();stage.classList.add('drag')});
+addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lx;if(Math.abs(dx)>3)dragged=true;var now=performance.now();vel=dx*.25*(lang==='ar'?1:1);rot+=dx*.25;lx=e.clientX;last=now});
+addEventListener('pointerup',function(){if(!dragging)return;dragging=false;stage.classList.remove('drag');setTimeout(function(){dragged=false},50)});
+function open(p,x,y){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at '+x+'px '+y+'px)';void c.offsetWidth;c.style.transition='clip-path .7s cubic-bezier(.76,0,.24,1)';c.style.clipPath='circle(150% at '+x+'px '+y+'px)';
+setTimeout(function(){location.href=lang==='en'?HREF[p].replace('.html','-en.html'):HREF[p]},620)}
+addEventListener('pageshow',function(){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at 50% 50%)'});
+/* floating cards parallax */
+var fl=document.getElementById('float');
+addEventListener('pointermove',function(e){if(reduce||e.pointerType!=='mouse')return;var r=fl.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width-.5,cy=(e.clientY-r.top)/r.height-.5;
+fl.querySelectorAll('.fc').forEach(function(c,i){var k=(i+1)*6;c.style.transform='translate3d('+(cx*k*2)+'px,'+(cy*k*2)+'px,0) rotateX('+(-cy*10)+'deg) rotateY('+(cx*12)+'deg)'})});
+/* blob eyes */
+var pupils=document.querySelectorAll('.pupil'),blob=document.getElementById('blob');
+addEventListener('pointermove',function(e){pupils.forEach(function(p){var r=p.parentNode.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(11,Math.hypot(dx,dy)/20);p.style.transform='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d*.6+'px)'})});
+if(!reduce)setInterval(function(){blob.classList.add('blink');setTimeout(function(){blob.classList.remove('blink')},140)},3800);
+function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(lang==='ar'?'وهج الكبيري':'Wahaj Alkebiri')+' | HR Data Analyst';
 document.querySelectorAll('[data-t]').forEach(function(el){el.innerHTML=t[el.getAttribute('data-t')]});
+document.getElementById('name').innerHTML='<span>'+t.name[0]+'</span> <span>'+t.name[1]+'</span>';
+document.getElementById('giant').textContent=t.giant;
 var L=document.getElementById('lang');L.textContent=lang==='ar'?'EN':'ع';L.setAttribute('aria-label',lang==='ar'?'English':'العربية');
-bubbles.forEach(function(b,i){b.querySelector('.lbl').textContent=t.p[i][0];b.querySelector('.ptag').textContent=t.p[i][2];if(!P[i].img){var c=b.querySelector('.portal .chip');if(c)c.textContent=t.sheet;var ar=b.querySelectorAll('.portal span')[1];if(ar)ar.textContent=lang==='ar'?'←':'→'}b.setAttribute('aria-label',t.open+t.p[i][2])});
-closeB.setAttribute('aria-label',t.close);if(mode)fill()}
-function fill(){var t=T[lang],h='';
-if(mode==='p'){var p=P[idx],q=t.p[idx];kick.textContent='PROJECT 0'+(idx+1);
-h+='<div style="display:flex;flex-direction:column;gap:22px"><span class="tag">'+esc(q[1])+'</span><h2 id="stitle">'+esc(q[2])+'</h2>';
-if(p.img)h+='<img class="shot" src="'+p.img+'" alt="'+esc(q[2])+'">';
-h+='<div class="kpi"><b>'+p.badge+'</b><span>'+esc(q[3])+'</span></div><p class="det">'+esc(q[4])+'</p>';
-if(p.story)h+='<div class="story"><span style="font-size:15px;font-weight:600">'+esc(t.storyQ)+'</span><div class="tg"><button type="button" data-c="0" aria-pressed="'+!cost+'">'+esc(t.hours)+'</button><button type="button" data-c="1" aria-pressed="'+cost+'">'+esc(t.cost)+'</button></div><div class="dots" aria-hidden="true">'+Array.apply(null,Array(100)).map(function(_,k){return '<i style="transition-delay:'+k*5+'ms"></i>'}).join('')+'</div><div class="res" aria-live="polite"><b id="big"></b><span id="note"></span></div></div>';
-h+='<a class="go" href="'+p.href+'"'+(p.app?' target="_blank" rel="noopener"':'')+'>'+esc(p.app?t.tryApp:t.visit)+(p.app?' ↗':'')+'</a></div>'}
-else if(mode==='about'){kick.textContent='ABOUT';
-h+='<div style="display:flex;flex-direction:column;gap:26px"><h2 id="stitle">'+esc(t.about)+'</h2><p class="det" style="font-size:17px">'+esc(t.aboutP)+'</p>';
-h+='<div class="grid3"><div><b>+1,600</b><span>'+esc(t.g1)+'</span></div><div><b>70%</b><span>'+esc(t.g2)+'</span></div><div><b>4</b><span>'+esc(t.g3)+'</span></div></div><div>';
-t.exp.forEach(function(r,k){h+='<div class="row"><strong>'+esc(r[0])+'<small>'+esc(r[1])+'</small></strong><em'+(k?' style="color:#56627a"':'')+'>'+r[2]+'</em></div>'});
-h+='</div><div>';t.tools.forEach(function(r){h+='<div class="tk"><span>'+esc(r[0])+'</span><p dir="auto">'+esc(r[1])+'</p></div>'});
-h+='</div><div class="btns"><a class="go" href="mailto:whjalghamdi@gmail.com">whjalghamdi@gmail.com</a><a class="go ghost" href="https://www.linkedin.com/in/wahaj-alkebiri-15664a189" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>'}
-else{kick.textContent='RESEARCH';h+='<div style="display:flex;flex-direction:column"><h2 id="stitle" style="margin-bottom:14px">'+esc(t.research)+'</h2>';
-PAPERS.forEach(function(r,k){h+='<div class="paper"><span class="yr">'+r[0]+'</span><div><strong>'+esc(t.papers[k])+'</strong><small>'+esc(r[1])+'</small><span class="badge'+(r[2]?' lead':'')+'">'+esc(r[2]?t.lead1:t.co)+'</span></div></div>'});
-h+='<a class="go" style="margin-top:12px" href="https://www.researchgate.net/profile/Wahaj-Alkebiri" target="_blank" rel="noopener">ResearchGate ↗</a></div>'}
-sbody.innerHTML=h;
-if(mode==='p'&&P[idx].story){sbody.querySelectorAll('.tg button').forEach(function(btn){btn.addEventListener('click',function(){cost=btn.getAttribute('data-c')==='1';story()})});story()}}
-function story(){var t=T[lang],n=cost?41:33;sbody.querySelectorAll('.dots i').forEach(function(d,k){d.classList.toggle('on',k<n)});
-sbody.querySelectorAll('.tg button').forEach(function(btn){btn.setAttribute('aria-pressed',String((btn.getAttribute('data-c')==='1')===cost))});
-document.getElementById('big').textContent=n+'%';document.getElementById('note').textContent=cost?t.noteC:t.noteH}
-function openSheet(m,i,x,y,from){mode=m;if(i!=null)idx=i;lastFocus=from||document.activeElement;
-sheet.style.setProperty('--x',x+'px');sheet.style.setProperty('--y',y+'px');fill();sheet.scrollTop=0;sheet.classList.add('open');document.body.style.overflow='hidden';setTimeout(function(){closeB.focus()},60)}
-function closeSheet(){if(!mode)return;mode=null;sheet.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
-closeB.addEventListener('click',closeSheet);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
-document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var r=b.getBoundingClientRect();openSheet(b.getAttribute('data-open'),null,r.left+r.width/2,r.top+r.height/2,b)})});
+document.getElementById('exp').innerHTML=t.exp.map(function(r){return '<div class="row"><strong>'+esc(r[0])+'<small>'+esc(r[1])+'</small></strong><em>'+r[2]+'</em></div>'}).join('');
+document.getElementById('papers').innerHTML=PAPERS.map(function(r,k){return '<div class="paper"><span class="yr">'+r[0]+'</span><div><strong>'+esc(t.papers[k])+'</strong><small>'+esc(r[1])+'</small><span class="badge'+(r[2]?' lead':'')+'">'+esc(r[2]?t.lead1:t.co)+'</span></div></div>'}).join('');
+label()}
 document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lang',lang)}catch(e){}render()});
-render();count();
+var rw=innerWidth;addEventListener('resize',function(){if((innerWidth<720)!==(rw<720)){rw=innerWidth;build()}});
+build();render();requestAnimationFrame(tick);
 })();
 </script>
 </body>
