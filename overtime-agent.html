@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أتمتة إدخال ساعات العمل الإضافي | وهج الكبيري</title>
+<meta name="description" content="تطبيق ويب يحوّل صور كشوف العمل الإضافي المكتوبة بخط اليد إلى ملف Excel، وخفّض وقت المعالجة 70%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:28px 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.88rem;padding:10px 18px;border-radius:999px;border:1px solid;min-height:44px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.2em;color:var(--dim)}
+.hero{text-align:center;padding:60px 0 30px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.16em;padding:8px 16px;border-radius:999px;border:1px solid}
+h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.15;font-weight:700}
+.lede{max-width:680px;font-size:1.12rem;font-weight:300;line-height:1.95;color:var(--muted)}
+.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0 8px}
+.node{width:150px;height:150px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:.95rem;font-weight:600;box-shadow:0 18px 40px -20px rgba(20,33,61,.4)}
+.node small{font-weight:300;font-size:.78rem}
+.arrow{font-size:1.8rem;color:#c0362c}
+section{padding:80px 0 0}
+h2{font-size:clamp(2rem,4.4vw,2.8rem);font-weight:700;margin-bottom:22px}
+.big{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big b{font:700 clamp(4rem,12vw,7rem)/1 'Markazi Text',serif;color:#c0362c;direction:ltr}
+.big span{font-size:1.1rem;line-height:1.9;max-width:520px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{padding:24px;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.step .n{font:700 2.4rem/1 'Markazi Text',serif;color:transparent}
+.step h4{font-size:1.1rem;font-weight:600}
+.step p{font-size:.95rem;font-weight:300;color:var(--muted);line-height:1.85}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+.tools b{font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.go{min-height:54px;display:inline-flex;align-items:center;padding:0 30px;border-radius:999px;background:#14213d;color:#fffbf3!important;font-weight:600;text-decoration:none}
+.go.ghost{background:transparent;color:#14213d!important;border:1px solid #14213d}
+.note{font-size:.88rem;color:var(--dim);margin-top:14px}
+footer{padding:60px 0 0;color:var(--dim);font-size:.86rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#f9f3e7">
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a class="pill" href="index.html">→ العودة إلى الملف التعريفي</a>
+<span class="eyebrow" dir="ltr">CASE STUDY · HR AUTOMATION</span>
+</div>
+<header class="hero">
+<span class="badge" dir="ltr">STREAMLIT · CLAUDE API</span>
+<h1>أتمتة إدخال ساعات<br><span class="grad">العمل الإضافي</span></h1>
+<p class="lede">كشوف العمل الإضافي في المواقع تُكتب بخط اليد، وكان إدخالها يدويًا في Excel يستهلك وقتًا ويفتح بابًا للأخطاء. بنيت تطبيق ويب يحوّل صور الكشوف إلى جدول جاهز للمراجعة والتنزيل.</p>
+<div class="flow" aria-label="من صورة الكشف إلى ملف Excel">
+<div class="node" style="background:#fffdf8;border:2px dashed #14213d;color:#14213d">صورة الكشف<small>صورة أو PDF</small></div>
+<span class="arrow" aria-hidden="true">←</span>
+<div class="node" style="background:#2f6fd6;color:#fff">قراءة Claude<small>استخراج الرموز والساعات</small></div>
+<span class="arrow" aria-hidden="true">←</span>
+<div class="node" style="background:#14213d;color:#fffbf3">جدول Excel<small>مراجعة وتعديل وتنزيل</small></div>
+</div>
+</header>
+<section>
+<div class="big"><b>70%</b><span>انخفاض في وقت معالجة بيانات العمل الإضافي بعد تحويله من إدخال يدوي إلى مسار رقمي.</span></div>
+</section>
+<section>
+<h2>كيف يعمل؟</h2>
+<div class="steps">
+<div class="step"><span class="n">01</span><h4>رفع الكشوف</h4><p>صور بصيغة PNG أو JPG، أو ملف PDF تتحوّل كل صفحة منه إلى صورة.</p></div>
+<div class="step"><span class="n">02</span><h4>تجهيز الصورة</h4><p>تصغير الصورة وضغطها تلقائيًا لتناسب الإرسال دون فقدان الوضوح.</p></div>
+<div class="step"><span class="n">03</span><h4>القراءة</h4><p>يقرأ Claude رمز الموظف واسمه وساعات كل يوم، وأي خانة غير واضحة تُعلَّم «يتم المراجعة» بدل التخمين.</p></div>
+<div class="step"><span class="n">04</span><h4>المراجعة والتنزيل</h4><p>تُدمج الصفحات في جدول واحد مرتب حسب رمز الموظف، يُعدَّل يدويًا ثم يُنزَّل Excel أو CSV.</p></div>
+</div>
+</section>
+<section>
+<h2>لماذا ليس OCR تقليديًا؟</h2>
+<p class="lede" style="max-width:760px">جرّبت Tesseract وGoogle Vision أولًا، لكن دقتهما كانت ضعيفة مع الأرقام والأسماء المكتوبة بخط اليد في الكشوف العربية، فاعتمدت قراءة الصور مباشرة بنموذج لغوي مع قواعد واضحة للحالات الملتبسة.</p>
+</section>
+<section>
+<h2>الأدوات</h2>
+<div class="tools"><span><b>Python</b> · ربط الخطوات</span><span><b>Streamlit</b> · واجهة الويب</span><span><b>Claude API</b> · قراءة الصور</span><span><b>Pandas</b> · الجدول</span><span><b>openpyxl</b> · ملف Excel</span><span><b>PyMuPDF</b> · تحويل PDF</span></div>
+<div class="cta"><a class="go" href="https://hr-overtime-agent-hjqfmzsazrrlgh9uoxddsd.streamlit.app/" target="_blank" rel="noopener">تجربة التطبيق ↗</a><a class="go ghost" href="index.html">بقية المشاريع</a></div>
+<p class="note">التجربة تحتاج مفتاح Claude API خاصًا بالمستخدم.</p>
+</section>
+<footer>وهج الكبيري · أخصائية عمليات موارد بشرية وتحليل بيانات</footer>
+</div>
+</body>
+</html>

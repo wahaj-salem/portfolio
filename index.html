@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>وهج الكبيري | HR Data Analyst</title>
 <meta name="description" content="وهج الكبيري — أخصائية عمليات موارد بشرية ومحللة بيانات موارد بشرية: لوحات Power BI، تحليلات Python، وأتمتة العمليات.">
-<meta name="theme-color" content="#fbf2dc">
+<meta name="theme-color" content="#f9f3e7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 66'%3E%3Cg fill='none' stroke='%23c0362c' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M44 60a16 16 0 0 1 32 0'/%3E%3Cpath d='M60 34V8M38 40 22 22M82 40 98 22'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;700&family=Readex+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf2dc;--cream:#fffdf5;--text:#14213d;--muted:#4b5873;--line:#ddd2a6;--red:#c0362c;--ink:#14213d;--blue:#1f4e9c;--accent:#1f4e9c}
+:root{--bg:#f9f3e7;--cream:#fffdf5;--text:#14213d;--muted:#4b5873;--line:#ddd2a6;--red:#c0362c;--ink:#14213d;--blue:#1f4e9c;--accent:#1f4e9c}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Readex Pro',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-background:radial-gradient(1000px 650px at 90% -10%,rgba(255,255,255,.85),transparent 60%),radial-gradient(900px 650px at -10% 105%,rgba(91,142,240,.16),transparent 60%),linear-gradient(162deg,#fffaf0 0%,#fbf2dc 50%,#f6e8c4 100%)}
+background:radial-gradient(1000px 650px at 90% -10%,rgba(255,255,255,.9),transparent 60%),radial-gradient(900px 650px at -10% 105%,rgba(91,142,240,.12),transparent 60%),linear-gradient(162deg,#fffbf3 0%,#f9f3e7 50%,#f3e9d6 100%)}
 .bg::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(18deg);animation:sheen 9s ease-in-out infinite}
 .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.05}
 @keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
@@ -172,6 +172,7 @@ h1{font-size:68px}
 </main>
 <footer>© 2026 <span data-t="name"></span></footer>
 </div>
+<div id="curtain" aria-hidden="true" style="position:fixed;inset:0;z-index:60;pointer-events:none;clip-path:circle(0% at 50% 50%);transition:clip-path .7s cubic-bezier(.76,0,.24,1)"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
 <div class="sin">
 <div class="stop"><span class="kick" id="kick" dir="ltr"></span><button class="x" id="close" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -215,7 +216,7 @@ var P=[
 {img:'olist-dashboard.png',badge:'93%',href:'olist-sales.html',spot:[186,52,80],bc:"#c9dbfa",fc:"#14213d"},
 {img:'turnover-p1.png',badge:'+3,700',href:'altawi-turnover.html',spot:[280,118,96],bc:"#5b8ef0",fc:"#14213d"},
 {img:'pay-equity-p1.png',badge:'25%',href:'pay-equity.html',spot:[172,170,88],bc:"#9cbcf5",fc:"#14213d"},
-{img:'',badge:'70%',href:'https://hr-overtime-agent-hjqfmzsazrrlgh9uoxddsd.streamlit.app/',app:true,spot:[78,226,104],bc:"#2f6fd6",fc:"#ffffff"}];
+{img:'',badge:'70%',href:'overtime-agent.html',spot:[78,226,104],bc:"#2f6fd6",fc:"#ffffff"}];
 var PAPERS=[['2024','Engineering, Technology & Applied Science Research',1],['2025','Journal of Applied Research and Technology',0],['2022','Postmodern Openings · Web of Science',0],['2021','NGIS 2021 · Workshop Paper',0]];
 var lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
 var cluster=document.getElementById('cluster'),sheet=document.getElementById('sheet'),sbody=document.getElementById('sbody'),kick=document.getElementById('kick'),closeB=document.getElementById('close');
@@ -228,8 +229,10 @@ b.innerHTML='<span class="rg" style="border:2px solid #c0362c"></span><span clas
 var po=b.querySelector('.portal');if(p.img)po.style.backgroundImage='url('+p.img+')';else po.innerHTML='<span class="chip" style="border:1.5px dashed #14213d">'+esc(T.ar.sheet)+'</span><span style="color:#c0362c">←</span><span class="chip" style="background:#14213d;color:#fff8de">Excel</span>';
 b.addEventListener('pointermove',function(e){showLens(i,e)});
 b.addEventListener('pointerleave',hideLens);b.addEventListener('pointercancel',hideLens);
-b.addEventListener('click',function(e){hideLens();b.classList.remove('press');void b.offsetWidth;b.classList.add('press');var r=b.getBoundingClientRect();setTimeout(function(){openSheet('p',i,r.left+r.width/2,r.top+r.height/2,b)},480)});
+b.addEventListener('click',function(e){hideLens();b.classList.remove('press');void b.offsetWidth;b.classList.add('press');var r=b.getBoundingClientRect();setTimeout(function(){go(i,r.left+r.width/2,r.top+r.height/2)},420)});
 cluster.appendChild(b);bubbles.push(b)});
+function go(i,x,y){var c=document.getElementById('curtain'),p=P[i];c.style.transition='none';c.style.background=p.bc;c.style.clipPath='circle(0% at '+x+'px '+y+'px)';void c.offsetWidth;c.style.transition='clip-path .7s cubic-bezier(.76,0,.24,1)';c.style.clipPath='circle(150% at '+x+'px '+y+'px)';setTimeout(function(){location.href=p.href},650)}
+window.addEventListener('pageshow',function(){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at 50% 50%)';bubbles.forEach(function(b){b.classList.remove('press')});hideLens()});
 function showLens(i,e){var b=bubbles[i],r=b.getBoundingClientRect();
 b.style.setProperty('--px',(((e.clientX-r.left)/r.width)-.5).toFixed(3));b.style.setProperty('--py',(((e.clientY-r.top)/r.height)-.5).toFixed(3));
 if(!b.classList.contains('hov')){bubbles.forEach(function(o){o.classList.remove('hov')});b.classList.add('hov');cluster.classList.add('hovering')}}
