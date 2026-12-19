@@ -5,50 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أتمتة إدخال ساعات العمل الإضافي | وهج الكبيري</title>
 <meta name="description" content="تطبيق ويب يحوّل صور كشوف العمل الإضافي المكتوبة بخط اليد إلى ملف Excel، وخفّض وقت المعالجة 70%.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 .wrap{max-width:1000px;margin:0 auto;padding:0 24px 60px}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:28px 0 0}
 .pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:.88rem;padding:10px 18px;border-radius:999px;border:1px solid;min-height:44px}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.2em;color:var(--dim)}
+.eyebrow{font-family:'Thmanyah',sans-serif;font-size:.74rem;letter-spacing:.2em;color:var(--dim)}
 .hero{text-align:center;padding:60px 0 30px;display:flex;flex-direction:column;align-items:center;gap:22px}
-.badge{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.16em;padding:8px 16px;border-radius:999px;border:1px solid}
+.badge{font-family:'Thmanyah',sans-serif;font-size:.78rem;letter-spacing:.16em;padding:8px 16px;border-radius:999px;border:1px solid}
 h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.15;font-weight:700}
 .lede{max-width:680px;font-size:1.12rem;font-weight:300;line-height:1.95;color:var(--muted)}
 .flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0 8px}
 .node{width:150px;height:150px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:.95rem;font-weight:600;box-shadow:0 18px 40px -20px rgba(20,33,61,.4)}
 .node small{font-weight:300;font-size:.78rem}
-.arrow{font-size:1.8rem;color:#c4553a}
+.arrow{font-size:1.8rem;color:#8A1730}
 section{padding:80px 0 0}
 h2{font-size:clamp(2rem,4.4vw,2.8rem);font-weight:700;margin-bottom:22px}
 .big{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.big b{font:700 clamp(4rem,12vw,7rem)/1 'Markazi Text',serif;color:#c4553a;direction:ltr}
+.big b{font:700 clamp(4rem,12vw,7rem)/1 'ThmanyahSerif',serif;color:#8A1730;direction:ltr}
 .big span{font-size:1.1rem;line-height:1.9;max-width:520px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .step{padding:24px;border-radius:24px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.step .n{font:700 2.4rem/1 'Markazi Text',serif;color:transparent}
+.step .n{font:700 2.4rem/1 'ThmanyahSerif',serif;color:transparent}
 .step h4{font-size:1.1rem;font-weight:600}
 .step p{font-size:.95rem;font-weight:300;color:var(--muted);line-height:1.85}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tools span{padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
 .tools b{font-weight:600}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.go{min-height:54px;display:inline-flex;align-items:center;padding:0 30px;border-radius:999px;background:#1e3328;color:#dff35e!important;font-weight:600;text-decoration:none}
-.go.ghost{background:transparent;color:#14213d!important;border:1px solid #14213d}
+.go{min-height:54px;display:inline-flex;align-items:center;padding:0 30px;border-radius:999px;background:#1B1A1C;color:#FAF7F0!important;font-weight:600;text-decoration:none}
+.go.ghost{background:transparent;color:#1B1A1C!important;border:1px solid #1B1A1C}
 .note{font-size:.88rem;color:var(--dim);margin-top:14px}
 footer{padding:60px 0 0;color:var(--dim);font-size:.86rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="theme.css">
-<meta name="theme-color" content="#d9e3c8">
+<script src="site.js" defer></script>
+<meta name="theme-color" content="#F2F0EB">
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-<span style="display:inline-flex;gap:8px;align-items:center"><a class="pill" href="index.html">→ العودة إلى الملف التعريفي</a><a class="pill langpill" href="overtime-agent-en.html" lang="en" hreflang="en">EN</a></span><span class="sunmark"><svg width="40" height="22" viewBox="0 0 120 66" fill="none" stroke="#c4553a" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M44 60a16 16 0 0 1 32 0"/><path d="M60 34V8M47 36 36 16M73 36 84 16M38 44 18 32M82 44 102 32"/></svg></span>
+<span style="display:inline-flex;gap:8px;align-items:center"><a class="pill" href="index.html">→ العودة إلى الملف التعريفي</a><a class="pill langpill" href="overtime-agent-en.html" lang="en" hreflang="en">EN</a></span><span class="sunmark"><svg width="40" height="22" viewBox="0 0 120 66" fill="none" stroke="#8A1730" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M44 60a16 16 0 0 1 32 0"/><path d="M60 34V8M47 36 36 16M73 36 84 16M38 44 18 32M82 44 102 32"/></svg></span>
 <span class="eyebrow" dir="ltr">CASE STUDY · HR AUTOMATION</span>
 </div>
 <header class="hero">
@@ -56,11 +54,11 @@ footer{padding:60px 0 0;color:var(--dim);font-size:.86rem}
 <h1>أتمتة إدخال ساعات<br><span class="grad">العمل الإضافي</span></h1>
 <p class="lede">كشوف العمل الإضافي في المواقع تُكتب بخط اليد، وكان إدخالها يدويًا في Excel يستهلك وقتًا ويفتح بابًا للأخطاء. بنيت تطبيق ويب يحوّل صور الكشوف إلى جدول جاهز للمراجعة والتنزيل.</p>
 <div class="flow" aria-label="من صورة الكشف إلى ملف Excel">
-<div class="node" style="background:#f7f5ee;border:2px dashed #1e3328;color:#1e3328">صورة الكشف<small>صورة أو PDF</small></div>
+<div class="node" style="background:#FAF7F0;border:2px dashed #1B1A1C;color:#1B1A1C">صورة الكشف<small>صورة أو PDF</small></div>
 <span class="arrow" aria-hidden="true">←</span>
-<div class="node" style="background:#c4b5f4;color:#1e3328">قراءة Claude<small>استخراج الرموز والساعات</small></div>
+<div class="node" style="background:#C9D9E8;color:#1B1A1C">قراءة Claude<small>استخراج الرموز والساعات</small></div>
 <span class="arrow" aria-hidden="true">←</span>
-<div class="node" style="background:#1e3328;color:#dff35e">جدول Excel<small>مراجعة وتعديل وتنزيل</small></div>
+<div class="node" style="background:#1B1A1C;color:#FAF7F0">جدول Excel<small>مراجعة وتعديل وتنزيل</small></div>
 </div>
 </header>
 <section>

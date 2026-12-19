@@ -4,277 +4,337 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>وهج الكبيري | HR Data Analyst</title>
-<meta name="description" content="وهج الكبيري — أخصائية عمليات موارد بشرية ومحللة بيانات موارد بشرية: لوحات Power BI، تحليلات Python، وأتمتة العمليات.">
-<meta name="theme-color" content="#d9e3c8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;700&family=Readex+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<meta name="description" content="وهج الكبيري — أخصائية عمليات موارد بشرية ومحللة بيانات: لوحات Power BI، تحليلات Python، وأتمتة العمليات.">
+<meta name="theme-color" content="#F2F0EB">
 <style>
-:root{--sage:#d9e3c8;--sage2:#cbd8b5;--ink:#1e3328;--muted:#3f5547;--peach:#f4a285;--lav:#c4b5f4;--lime:#dff35e;--cream:#f7f5ee;--line:rgba(30,51,40,.16)}
+@font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'ThmanyahSerif';src:url(fonts/thmanyahserifdisplay-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'ThmanyahSerif';src:url(fonts/thmanyahserifdisplay-Black.woff2) format('woff2');font-weight:900;font-display:swap}
+:root{--paper:#F2F0EB;--ink:#1B1A1C;--wine:#8A1730;--blue:#A3BFD9;--cream:#FAF7F0;--line:rgba(27,26,28,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--sage);color:var(--ink);font-family:'Readex Pro',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{position:relative;font-family:'Thmanyah',sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:30px 30px;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.8}
 a{color:inherit}
-button{font-family:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.serif{font-family:'Markazi Text',serif}
-/* header */
-.nav{position:sticky;top:12px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1160px;margin:12px auto 0;padding:0 16px}
-.logo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--cream);box-shadow:0 6px 20px rgba(30,51,40,.10);font:700 20px 'Markazi Text',serif;text-decoration:none}
-.menu{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--ink);box-shadow:0 10px 30px rgba(30,51,40,.25)}
-.menu a{padding:8px 13px;border-radius:999px;color:#e9efe0;text-decoration:none;font-size:13px;transition:background .25s}
-.menu a:hover{background:rgba(255,255,255,.12)}
-.tools{display:flex;gap:6px;align-items:center}
-.navsp{width:96px}
-@media (max-width:720px){.navsp{display:none}.nav{justify-content:flex-end}}
-.w1{position:relative;display:inline-block}
-.w1 svg{position:absolute;left:50%;top:-.28em;width:.62em;height:.34em;transform:translateX(-50%);overflow:visible}
-.w1 .rays{transform-origin:60px 60px;animation:breathe 3.6s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(.9);opacity:.8}50%{transform:scale(1.06);opacity:1}}
-.lang{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:13px 'JetBrains Mono',monospace;cursor:pointer}
-.cv{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;background:var(--ink);color:#f7f5ee;text-decoration:none;font-size:13px;font-weight:600}
-[dir=rtl] .cv{padding:0 16px 0 6px}
-.cv i{width:30px;height:30px;border-radius:999px;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-style:normal;transition:transform .3s}
-.cv:hover i{transform:rotate(45deg)}
-@media (max-width:720px){.menu{display:none}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.flower{position:absolute;filter:blur(7px)}
+.fl1{width:280px;height:280px;color:var(--wine);top:-120px;inset-inline-start:-100px}
+.fl2{width:260px;height:260px;color:var(--blue);top:46%;inset-inline-end:-120px}
+.fl3{width:220px;height:220px;color:var(--wine);bottom:-90px;inset-inline-start:-70px;opacity:.9}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:18px 20px 60px}
+.nav{display:flex;justify-content:flex-end;margin-bottom:6px}
+.nav .pill{min-width:72px;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:rgba(250,247,240,.6);text-decoration:none;font-weight:500;font-size:14px;cursor:pointer;transition:background .25s,color .25s}
+.pill:hover{background:var(--ink);color:var(--cream)}
+.pill.fill{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.pill.fill:hover{background:var(--ink);border-color:var(--ink)}
+.pill svg{width:13px;height:13px}
 /* hero */
-.hero{max-width:1160px;margin:0 auto;padding:56px 20px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.hero h1{font:700 clamp(48px,11vw,120px)/1 'Markazi Text',serif;letter-spacing:-.01em;padding-top:.32em}
-.hero h1 span{display:inline-block;animation:rise 1s cubic-bezier(.16,1,.3,1) both}
-.hero h1 span:nth-child(2){animation-delay:.12s}
-@keyframes rise{from{opacity:0;transform:translateY(40%) rotate(4deg)}to{opacity:1;transform:none}}
-.hero p{max-width:560px;font-size:16px;font-weight:300;line-height:1.9;color:var(--muted)}
-.role{font-size:14px;line-height:1.8}
-/* cylinder */
-.stage{position:relative;height:440px;margin-top:10px;perspective:1300px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.stage.drag{cursor:grabbing}
-.ring{position:absolute;left:50%;top:var(--t);width:0;height:0;transform-style:preserve-3d}
-.card{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:0;padding:0;cursor:pointer;background:var(--cream);box-shadow:0 18px 40px -18px rgba(30,51,40,.45)}
-.card img{width:100%;height:calc(100% - 24px);object-fit:cover;object-position:top;display:block;pointer-events:none}
-.card .cap{display:block;height:24px;line-height:24px;padding:0 10px;font-size:10.5px;font-weight:600;color:var(--ink);background:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
-.art{width:100%;height:calc(100% - 24px);display:flex;align-items:center;justify-content:center;gap:6px;background:var(--lime);font-size:12px;font-weight:600;color:var(--ink)}
-.art b{padding:5px 9px;border-radius:999px;border:1.5px dashed var(--ink);font-weight:600}
-.art b+b{border:0;background:var(--ink);color:var(--lime)}
-.hint{text-align:center;margin-top:4px}
-[lang=ar] .hint{letter-spacing:normal;font-family:'Readex Pro',sans-serif;font-size:12px}
-/* about: floating cards */
-section{max-width:1160px;margin:0 auto;padding:110px 20px 0}
-.kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.kicker i{flex:1;height:1px;background:var(--line)}
-h2{font:700 clamp(40px,7vw,72px)/1.05 'Markazi Text',serif}
-.about{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
-.about p.big{font-size:clamp(18px,2.4vw,22px);font-weight:300;line-height:1.9;max-width:620px}
-.float{position:relative;height:420px;perspective:1000px}
-.fc{position:absolute;width:190px;padding:18px;border-radius:20px;box-shadow:0 30px 60px -25px rgba(30,51,40,.5);transform-style:preserve-3d;transition:transform .2s ease-out;animation:drift var(--dur) ease-in-out infinite alternate}
-.fc b{display:block;font:700 54px/1 'Markazi Text',serif;direction:ltr}
-[dir=rtl] .fc b{text-align:right}
-.fc span{display:block;margin-top:8px;font-size:13px;line-height:1.6}
-.fc small{display:block;margin-bottom:10px}
-@keyframes drift{from{translate:0 0;rotate:var(--r1)}to{translate:0 -16px;rotate:var(--r2)}}
-.f1{background:var(--lime);left:50%;top:10px;--dur:5s;--r1:-6deg;--r2:-3deg}
-.f2{background:var(--lav);left:4%;top:70px;--dur:6s;--r1:4deg;--r2:7deg}
-.f3{background:var(--peach);left:54%;top:215px;--dur:5.5s;--r1:-3deg;--r2:2deg}
-.f4{background:var(--ink);color:#f7f5ee;left:8%;top:255px;width:210px;--dur:7s;--r1:3deg;--r2:-2deg}
-.f4 .mono{color:#b9c8ad}
-@media (max-width:720px){.float{height:540px}.fc{width:160px}.fc b{font-size:44px}.f1{left:50%;top:0}.f2{left:2%;top:90px}.f3{left:50%;top:250px}.f4{left:2%;top:340px;width:170px}}
-@media (min-width:980px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
-.rows{margin-top:6px}
-.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.row strong{font-size:16px;font-weight:600}.row small{display:block;font-weight:300;color:var(--muted);font-size:13px}
-.row em{flex:none;font:normal 12px 'JetBrains Mono',monospace;direction:ltr}
-.tk{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tk span{padding:8px 14px;border-radius:999px;background:var(--cream);font-size:13px;direction:ltr}
-/* research */
-.paper{display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--line);transition:padding .35s cubic-bezier(.16,1,.3,1),background .35s}
-.paper:hover{background:rgba(247,245,238,.5);padding-inline:14px;border-radius:16px}
-.paper .yr{font:700 28px 'Markazi Text',serif}
-.paper strong{display:block;font-size:17px;font-weight:600;line-height:1.7}
-.paper small{display:block;margin:4px 0 10px;font-size:12px;color:var(--muted);direction:ltr}
-[dir=rtl] .paper small{text-align:right}
-.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--ink);font-size:12px}
-.badge.lead{background:var(--ink);color:var(--lime);border-color:var(--ink)}
-.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#f7f5ee;text-decoration:none;font-size:14px;font-weight:600;margin-top:18px}
-/* contact: blob */
-.contact{margin-top:110px;background:var(--sage2);border-radius:36px 36px 0 0;overflow:hidden;position:relative;padding:70px 20px 0;text-align:center}
-.contact h2{margin-bottom:8px}
-.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:2}
-.links a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:var(--cream);text-decoration:none;font-size:14px}
-.blob{position:relative;width:min(560px,92vw);height:300px;margin:40px auto 0;border-radius:50% 50% 0 0/62% 55% 0 0;background:radial-gradient(circle at 40% 30%,#ffd0bd,#f4a285 55%,#e8896b);box-shadow:inset 0 20px 40px rgba(255,255,255,.35);animation:wob 6s ease-in-out infinite}
-@keyframes wob{0%,100%{border-radius:50% 50% 0 0/62% 55% 0 0}50%{border-radius:46% 54% 0 0/58% 62% 0 0}}
-.eyes{position:absolute;left:50%;top:38%;transform:translateX(-50%);display:flex;gap:14px}
-.eye{width:54px;height:40px;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
-.eye::before{content:"";position:absolute;inset:0 0 auto 0;height:42%;background:#f0997b;border-radius:0 0 50% 50%;z-index:2;transition:height .12s}
-.blink .eye::before{height:100%}
-.pupil{position:absolute;left:50%;top:55%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#1b1b1b;transition:transform .08s linear}
-.email{position:absolute;left:0;right:0;bottom:26px;font:14px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--ink);text-decoration:none}
-.giant{background:var(--ink);color:var(--sage);text-align:center;padding:26px 12px 18px;overflow:hidden}
-.giant div{font:700 clamp(64px,17vw,230px)/1.15 'Markazi Text',serif;white-space:nowrap;letter-spacing:-.02em}
-.giant p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1160px;margin:16px auto 0;font-size:12px;color:#b9c8ad}
-#curtain{position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--ink);clip-path:circle(0% at 50% 50%)}
-
-.blobs{position:absolute;inset:0 0 auto 0;height:900px;overflow:hidden;pointer-events:none;z-index:-1}
-.bl{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75;animation:float 14s ease-in-out infinite alternate}
-.b1{width:340px;height:340px;background:#dff35e;top:60px;left:-120px}
-.b2{width:300px;height:300px;background:#c4b5f4;top:20px;right:-110px;animation-duration:17s}
-.b3{width:280px;height:280px;background:#f4a285;top:420px;left:40%;animation-duration:19s;opacity:.55}
-@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}100%{transform:translate(-30px,50px) scale(.95)}}
-body{position:relative}
-.status{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--cream);font-size:12px;box-shadow:0 6px 18px rgba(30,51,40,.08)}
-.status i{width:8px;height:8px;border-radius:50%;background:#3fa35b;box-shadow:0 0 0 0 rgba(63,163,91,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(63,163,91,0)}100%{box-shadow:0 0 0 0 rgba(63,163,91,0)}}
-.hl{position:relative;z-index:0}
-.hl::after{content:"";position:absolute;left:-4%;right:-4%;bottom:8%;height:32%;background:#dff35e;z-index:-1;border-radius:6px;transform:rotate(-1.5deg) scaleX(0);transform-origin:right;animation:mark .9s .7s cubic-bezier(.16,1,.3,1) forwards}
-[dir=ltr] .hl::after{transform-origin:left}
-@keyframes mark{to{transform:rotate(-1.5deg) scaleX(1)}}
-.play{position:relative;max-width:1160px;height:340px;margin:70px auto 0;overflow:visible;touch-action:pan-y}
-#pg{display:block;width:100%;height:100%;cursor:grab}
-#pg.grab{cursor:grabbing}
-.phint{position:absolute;top:6px;inset-inline-start:22px;font-size:12px;color:var(--muted);pointer-events:none}
-@media (max-width:720px){.play{margin:50px 0 0;height:300px}}
-.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-@media (max-width:720px){#work{margin-top:34px}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hl::after{transform:rotate(-1.5deg)}}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1.5px dashed var(--wine);border-radius:999px;color:var(--wine);font-size:13px;font-weight:500;background:rgba(250,247,240,.85)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#3E9B5C;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(62,155,92,0)}}
+.hello{margin-top:22px;font-size:18px;font-weight:500}
+h1{font-family:'ThmanyahSerif',serif;font-weight:900;font-size:clamp(76px,17vw,168px);line-height:1;letter-spacing:-.01em;margin-top:.2em;padding-top:.1em}
+h1 em{font-style:normal;color:var(--wine);display:block;line-height:.95}
+.heh{position:relative}
+.sun{position:absolute;left:50%;top:.06em;width:.72em;height:.4em;transform:translateX(-50%);color:var(--wine);overflow:visible}
+.sun .rays{transform-origin:60px 60px;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+.title{margin-top:18px;font-family:'ThmanyahSerif',serif;font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.35}
+.title span{color:var(--wine)}
+.facts{margin-top:30px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:860px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fact{position:relative;padding:20px 14px 18px;border-radius:22px;background:var(--cream);box-shadow:0 14px 30px -20px rgba(27,26,28,.55);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:116px}
+.fact b{font-size:12px;font-weight:500;color:var(--wine);padding:2px 12px;border-radius:999px;background:rgba(138,23,48,.09)}
+.fact span{font-weight:700;font-size:16px;line-height:1.6}
+.lead{margin-top:26px;max-width:560px;text-wrap:balance;font-size:17px;line-height:2;color:#3b383a}
+.nums{display:flex;flex-wrap:nowrap;width:100%;max-width:520px;justify-content:center;gap:8px;margin-top:24px}
+.nums div{min-width:0;flex:1 1 0;max-width:170px;padding:12px 12px;border-radius:20px;background:var(--ink);color:var(--cream)}
+.nums b{display:block;font-family:'ThmanyahSerif',serif;font-weight:900;font-size:30px;line-height:1.2;direction:ltr}
+.nums span{font-size:12px;opacity:.75}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+/* folders */
+.sec{margin-top:84px}
+#files{margin-top:70px}
+.kick{text-align:center;font-size:13px;color:var(--wine);font-weight:500;margin-bottom:4px}
+.sec h2{font-family:'ThmanyahSerif',serif;font-weight:900;font-size:clamp(34px,6vw,54px);text-align:center;line-height:1.2}
+.sub{text-align:center;font-size:14px;color:#46423f;margin-top:6px}
+.stack{--step:140px;--fh:164px;--ox:44px;position:relative;max-width:860px;margin:0 auto;height:calc(var(--step)*2 + var(--fh))}
+@media (max-width:640px){.stack{--step:136px;--fh:160px;--ox:26px}}
+.fold{--bg:var(--ink);--bg2:#2C2A2D;--fg:var(--cream);position:absolute;top:calc(var(--i)*var(--step));inset-inline:0;height:var(--fh);z-index:calc(var(--i) + 1);border:0;background:none;padding:0;cursor:pointer;text-align:start;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.fold.f2{--bg:var(--wine);--bg2:#A21F3B}
+.fold.f3{--bg:var(--blue);--bg2:#B8CFE3;--fg:var(--ink)}
+.fold:hover,.fold:focus-visible{transform:translateY(-10px)}
+.tabx{position:relative;height:58px;width:fit-content;min-width:min(60%,260px);margin-inline-start:calc(var(--i)*var(--ox));background:var(--bg);color:var(--fg);border-radius:26px 26px 0 0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 24px;font-weight:700;font-size:17px;white-space:nowrap}
+.cn{font-family:'ThmanyahSerif',serif;font-weight:900;font-size:15px;line-height:1;min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;border-radius:999px;border:1.5px solid currentColor;direction:ltr;opacity:.9}
+.tabx::after{content:"";position:absolute;bottom:0;inset-inline-end:-26px;width:26px;height:26px;background:radial-gradient(circle at 0 0,transparent 26px,var(--bg) 26.5px)}
+[dir=ltr] .tabx::after{background:radial-gradient(circle at 100% 0,transparent 26px,var(--bg) 26.5px)}
+.fbody{position:relative;height:calc(100% - 58px);background:var(--bg);border-radius:30px;border-start-start-radius:0;box-shadow:0 -14px 26px -18px rgba(0,0,0,.6);overflow:hidden}
+.paper{position:absolute;top:8px;left:24px;right:24px;height:50px;background:var(--cream);border-radius:12px;box-shadow:0 1px 0 rgba(27,26,28,.12)}
+.front{position:absolute;inset:26px 0 0 0;background:var(--bg2);color:var(--fg);border-radius:24px 24px 30px 30px;box-shadow:0 -6px 14px -8px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.2);padding:12px 24px}
+.cap{font-size:14px;font-weight:500;position:relative;line-height:1.5;min-height:42px;display:flex;align-items:center;padding-inline-end:54px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative}
+.tags i{font-style:normal;padding:2px 12px;border-radius:999px;border:1px solid currentColor;font-size:12px;opacity:.8;direction:ltr}
+.goa{position:absolute;top:7px;inset-inline-end:14px;width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--ink);border:2px solid var(--wine);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transition:transform .35s}
+.goa svg{width:17px;height:17px;transform:rotate(-90deg)}
+.fold:hover .goa{transform:translate(-4px,-3px) scale(1.08)}
+.fold.pulse .goa{animation:nudge 1.1s ease-in-out 2}
+@keyframes nudge{0%,100%{translate:0 0;scale:1}50%{translate:-5px -3px;scale:1.15}}
+.big{position:absolute;left:24px;bottom:18px;font-family:'ThmanyahSerif',serif;font-weight:900;font-size:76px;line-height:1;direction:ltr}
+.open{position:absolute;right:24px;bottom:22px;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px}
+.open svg{width:12px;height:12px}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.show{display:block}
+.shade{position:absolute;inset:0;background:rgba(27,26,28,.5);opacity:0;transition:opacity .4s}
+.sheet-in{--bg:var(--ink);--fg:var(--cream);position:absolute;inset-inline:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);color:var(--fg);border-radius:30px 30px 0 0;padding:22px 22px 40px;transform:translateY(100%);transition:transform .55s cubic-bezier(.16,1,.3,1);max-width:760px;margin:0 auto}
+.sheet.f2 .sheet-in{--bg:var(--wine)}
+.sheet.f3 .sheet-in{--bg:var(--blue);--fg:var(--ink)}
+.sheet.in .shade{opacity:1}.sheet.in .sheet-in{transform:none}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.sheet h3.st{font-family:'ThmanyahSerif',serif;font-weight:900;font-size:30px;line-height:1.3}
+.close{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:transparent;cursor:pointer;font-size:0;position:relative}
+.close::before,.close::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;background:currentColor;border-radius:2px;transform:rotate(45deg)}
+.close::after{transform:rotate(-45deg)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.2);align-items:start}
+.sheet.f3 .item{border-top-color:rgba(27,26,28,.2)}
+.item .n{font-family:'ThmanyahSerif',serif;font-weight:900;font-size:30px;line-height:1;direction:ltr}
+.item h4{font-size:18px;font-weight:700;line-height:1.6}
+.item p{font-size:14px;opacity:.85;line-height:1.9;margin-top:2px}
+.item .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.chip{padding:3px 12px;border-radius:999px;border:1px solid currentColor;font-size:12px;opacity:.85;direction:ltr}
+.chip.lead{margin-top:0;max-width:none;font-size:12px;line-height:inherit;color:var(--wine);text-wrap:wrap;background:var(--cream);color:var(--wine);border-color:var(--cream);opacity:1;font-weight:700;direction:rtl}
+.go{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:var(--cream);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
+.go svg{width:12px;height:12px}
+.soon{margin-top:8px;padding:16px;border:1.5px dashed currentColor;border-radius:18px;font-size:14px;opacity:.7;text-align:center}
+/* flower game */
+.play{max-width:760px;margin:34px auto 0;border-radius:32px;background:rgba(250,247,240,.72);border:1.5px dashed rgba(27,26,28,.3);padding:12px 12px 18px;position:relative}
+#fg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.piece{cursor:grab}
+.piece.drag{cursor:grabbing}
+.piece.placed{cursor:default}
+.ghost{fill:none;stroke:rgba(27,26,28,.28);stroke-width:1.6;stroke-dasharray:5 5}
+.msg{text-align:center;font-weight:700;font-size:16px;min-height:30px;color:var(--wine)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cnt{font-size:13px;color:#46423f;direction:ltr}
+.foot span{background:rgba(250,247,240,.9);padding:2px 12px;border-radius:999px;color:var(--ink)}.foot{margin-top:70px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#46423f}
+.proto{position:fixed;bottom:12px;inset-inline-start:12px;z-index:60;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:11px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[dir=ltr] .goa svg{transform:none}
+[dir=ltr] .fold:hover .goa{transform:translate(4px,-3px) scale(1.08)}
+@keyframes nudgeL{0%,100%{translate:0 0;scale:1}50%{translate:5px -3px;scale:1.15}}
+[dir=ltr] .fold.pulse .goa{animation:nudgeL 1.1s ease-in-out 2}
+[lang=en] h1{font-size:clamp(60px,15vw,150px);letter-spacing:-.02em}
+[lang=en] .sun{top:-.2em;width:.62em;height:.34em}
+[lang=en] .tabx{letter-spacing:0}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 </style>
 </head>
 <body>
-<nav class="nav">
-<span class="navsp" aria-hidden="true"></span>
-<div class="menu"><a href="#work" data-t="m1"></a><a href="#about" data-t="m2"></a><a href="#research" data-t="m3"></a><a href="#contact" data-t="m4"></a></div>
-<div class="tools"><button class="lang" id="lang" type="button"></button><a class="cv" href="Wahaj-Alkebiri-CV.pdf" download><span data-t="cv"></span><i aria-hidden="true">↗</i></a></div>
-</nav>
-<div class="blobs" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flower" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="20" rx="15" ry="22"/><ellipse cx="50" cy="20" rx="15" ry="22" transform="rotate(51.4 50 50)"/><ellipse cx="50" cy="20" rx="15" ry="22" transform="rotate(102.8 50 50)"/><ellipse cx="50" cy="20" rx="15" ry="22" transform="rotate(154.2 50 50)"/><ellipse cx="50" cy="20" rx="15" ry="22" transform="rotate(205.6 50 50)"/><ellipse cx="50" cy="20" rx="15" ry="22" transform="rotate(257 50 50)"/><ellipse cx="50" cy="20" rx="15" ry="22" transform="rotate(308.4 50 50)"/><circle cx="50" cy="50" r="22"/></g></symbol>
+<symbol id="arr" viewBox="0 0 12 12"><path d="M10 2L2 10M10 2H4M10 2v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="clip" aria-hidden="true"><svg class="flower fl1"><use href="#flower"/></svg><svg class="flower fl2"><use href="#flower"/></svg><svg class="flower fl3"><use href="#flower"/></svg></div>
+
+<div class="wrap">
+<div id="sunsrc" hidden><svg class="sun" viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><g class="rays"><line x1="81.7" y1="56.2" x2="111.2" y2="51"/><line x1="79.1" y1="49" x2="94.6" y2="40"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60" y1="38" x2="60" y2="8"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49" x2="25.4" y2="40"/><line x1="38.3" y1="56.2" x2="8.8" y2="51"/></g><path d="M44 60a16 16 0 0 1 32 0"/></svg></div>
+<nav class="nav"><button class="pill" id="lang" type="button" aria-label="English">EN</button></nav>
+
 <header class="hero" id="top">
-<span class="status"><i></i><span data-t="avail"></span></span>
-<span class="mono" dir="ltr">HR DATA ANALYST · PEOPLE ANALYTICS</span>
+<span class="tag"><i></i><span data-i="tag">متاحة للفرص الجديدة</span></span>
+<p class="hello" data-i="hello">مرحبًا، أنا</p>
 <h1 id="name"></h1>
-<p class="role" data-t="role"></p>
-<p data-t="lead"></p>
+<p class="title" data-h="title">ورا كل رقم <span>قصة</span></p>
+<div class="facts">
+<div class="fact"><b data-i="f1">المسمى الوظيفي</b><span data-i="v1">أخصائية عمليات موارد بشرية</span></div>
+<div class="fact"><b data-i="f2">جهة العمل</b><span data-i="v2">شركة آل طاوي للتشييد والبناء</span></div>
+<div class="fact"><b data-i="f3">التخصص</b><span data-i="v3">علوم وهندسة الحاسب</span></div>
+<div class="fact"><b data-i="f4">التعليم</b><span data-h="v4">ماجستير علوم وهندسة الحاسب<br>جامعة جدة</span></div>
+</div>
+<p class="lead" data-i="lead">أحلّل بيانات الموارد البشرية وأؤتمت عملياتها اليومية، لتصبح الأرقام أوضح والقرارات أسرع.</p>
+<div class="nums">
+<div><b>3</b><span data-i="n1">سنوات خبرة</span></div>
+<div><b>+1,600</b><span data-i="n2">موظف في مسيّر الرواتب</span></div>
+<div><b>4</b><span data-i="n3">أبحاث منشورة</span></div>
+</div>
+<div class="cta">
+<a class="pill fill" href="Wahaj-Alkebiri-CV.pdf" download><span data-i="cv">السيرة الذاتية</span> <svg><use href="#arr"/></svg></a>
+<a class="pill" href="#contact"><span data-i="ct">تواصل معي</span> <svg><use href="#arr"/></svg></a>
+</div>
 </header>
-<div id="work">
-<div class="stage" id="stage" role="region" aria-roledescription="carousel"></div>
-<p class="hint mono" data-t="hint"></p>
-</div>
-<div class="play" id="play"><canvas id="pg" aria-hidden="true"></canvas><span class="phint" data-t="playH"></span></div>
-<section id="about" class="rv">
-<div class="kicker"><span class="mono" dir="ltr">01 — ABOUT</span><i></i></div>
-<div class="about">
-<div>
-<h2 data-t="aboutH"></h2>
-<p class="big" style="margin-top:18px" data-t="aboutP"></p>
-<div class="rows" id="exp" style="margin-top:28px"></div>
-<div class="tk"><span>Process Automation</span><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Python</span><span>Pandas</span><span>Excel</span><span>Streamlit</span><span>Machine Learning</span></div>
-</div>
-<div class="float" id="float">
-<div class="fc f1"><small class="mono" dir="ltr">PAYROLL</small><b>+1,600</b><span data-t="s1"></span></div>
-<div class="fc f2"><small class="mono" dir="ltr">AUTOMATION</small><b>70%</b><span data-t="s2"></span></div>
-<div class="fc f3"><small class="mono" dir="ltr">RESEARCH</small><b>4</b><span data-t="s3"></span></div>
-<div class="fc f4"><small class="mono" dir="ltr">EXPERIENCE</small><b>3</b><span data-t="s4"></span></div>
-</div>
+
+<section class="sec" id="files">
+<div class="stack">
+<button class="fold f1" style="--i:0" data-k="1" type="button"><div class="tabx"><span data-i="tab1">مشاريع تحليل البيانات</span><b class="cn">04</b></div><div class="fbody"><span class="paper"></span><div class="front"><span class="goa" aria-hidden="true"><svg><use href="#arr"/></svg></span><span class="cap" data-i="cap1">لوحات Power BI وتحليلات الموارد البشرية</span></div></div></button>
+<button class="fold f2" style="--i:1" data-k="2" type="button"><div class="tabx"><span data-i="tab2">أبحاثي</span><b class="cn">04</b></div><div class="fbody"><span class="paper"></span><div class="front"><span class="goa" aria-hidden="true"><svg><use href="#arr"/></svg></span><span class="cap" data-i="cap2">أبحاث محكّمة في التعلّم الآلي والتعلّم العميق</span></div></div></button>
+<button class="fold f3" style="--i:2" data-k="3" type="button"><div class="tabx"><span data-i="tab3">تطبيقاتي</span><b class="cn">01</b></div><div class="fbody"><span class="paper"></span><div class="front"><span class="goa" aria-hidden="true"><svg><use href="#arr"/></svg></span><span class="cap" data-i="cap3">تطبيقات عملتُ عليها</span></div></div></button>
 </div>
 </section>
-<section id="research" class="rv">
-<div class="kicker"><span class="mono" dir="ltr">02 — RESEARCH</span><i></i></div>
-<h2 data-t="resH" style="margin-bottom:22px"></h2>
-<div id="papers"></div>
-<a class="pill" href="https://www.researchgate.net/profile/Wahaj-Alkebiri" target="_blank" rel="noopener">ResearchGate ↗</a>
+
+<section class="sec" id="play">
+<h2 data-i="h2p">رتّب الوردة</h2>
+<p class="sub" data-i="sub">بُعثرت بتلاتها، اسحب كل بتلة إلى مكانها</p>
+<div class="play">
+<svg id="fg" viewBox="0 0 420 300" role="img" aria-label="لعبة ترتيب بتلات وردة"><g id="ghosts"></g><g id="sway"><g id="pieces"></g></g><g id="fx"></g></svg>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="ctrl"><span class="cnt" id="cnt">0 / 8</span><button class="pill" id="again" type="button" data-i="again">بعثرها من جديد</button></div>
+</div>
 </section>
-<footer class="contact" id="contact">
-<span class="mono" dir="ltr">03 — CONTACT</span>
-<h2 data-t="contactH"></h2>
-<div class="links"><a href="mailto:whjalghamdi@gmail.com">whjalghamdi@gmail.com</a><a href="https://www.linkedin.com/in/wahaj-alkebiri-15664a189" target="_blank" rel="noopener">LinkedIn ↗</a><a href="Wahaj-Alkebiri-CV.pdf" download data-t="cv"></a></div>
-<div class="blob" id="blob"><div class="eyes" aria-hidden="true"><div class="eye"><span class="pupil"></span></div><div class="eye"><span class="pupil"></span></div></div><a class="email" href="mailto:whjalghamdi@gmail.com" dir="ltr">WHJALGHAMDI@GMAIL.COM</a></div>
-</footer>
-<div class="giant"><div id="giant"></div><p><span>© 2026</span><span dir="ltr">HR DATA ANALYST · SAUDI ARABIA</span></p></div>
-<div id="curtain" aria-hidden="true"></div>
+
+<section class="sec" id="contact">
+<h2 data-i="h2c">لنتواصل</h2>
+<div class="links"><a class="pill fill" href="mailto:whjalghamdi@gmail.com" dir="ltr">whjalghamdi@gmail.com</a><a class="pill" href="https://www.linkedin.com/in/wahaj-alkebiri-15664a189" target="_blank" rel="noopener">LinkedIn <svg><use href="#arr"/></svg></a><a class="pill" href="https://www.researchgate.net/profile/Wahaj-Alkebiri" target="_blank" rel="noopener">ResearchGate <svg><use href="#arr"/></svg></a></div>
+</section>
+<div class="foot"><span data-i="foot">© 2026 وهج الكبيري</span><span dir="ltr">HR Data Analyst · Saudi Arabia</span></div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="shade" id="shade"></div><div class="sheet-in"><div class="sh-top"><h3 class="st" id="sheetT"></h3><button class="close" id="close" type="button" aria-label="إغلاق" data-i="close">إغلاق</button></div><div id="list"></div></div></div>
+
+<template id="t1">
+<div class="item"><span class="n">01</span><div><h4>لوحة معلومات القوى العاملة</h4><p>لوحة Power BI لمؤشرات القوى العاملة: الغياب والإضافي والخصومات.</p></div><div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><a class="go" href="#" data-p="workforce-dashboard">زيارة المشروع <svg><use href="#arr"/></svg></a></div></div>
+<div class="item"><span class="n">02</span><div><h4>لوحة مبيعات متجر Olist</h4><p>تحليل المبيعات والفئات والمناطق لمتجر إلكتروني.</p></div><div class="meta"><span class="chip">Power BI</span><span class="chip">E-commerce</span><a class="go" href="#" data-p="olist-sales">زيارة المشروع <svg><use href="#arr"/></svg></a></div></div>
+<div class="item"><span class="n">03</span><div><h4>تحليل دوران الموظفين</h4><p>قياس نسب الدوران الوظيفي واستخلاص أسبابه ومؤشراته.</p></div><div class="meta"><span class="chip">Python</span><span class="chip">Power BI</span><a class="go" href="#" data-p="altawi-turnover">زيارة المشروع <svg><use href="#arr"/></svg></a></div></div>
+<div class="item"><span class="n">04</span><div><h4>تحليل عدالة الرواتب</h4><p>تفكيك فجوة الأجور على بيانات 420 موظفًا إلى أثر التوزيع الوظيفي وفجوة غير مفسَّرة.</p></div><div class="meta"><span class="chip">Power BI</span><a class="go" href="#" data-p="pay-equity">زيارة المشروع <svg><use href="#arr"/></svg></a></div></div>
+</template>
+<template id="t2">
+<div class="item"><span class="n">2024</span><div><h4>التنبؤ بعدد الأعطال في البرمجيات بالتعلّم العميق</h4><p dir="ltr" style="text-align:right">Engineering, Technology &amp; Applied Science Research</p></div><div class="meta"><span class="chip lead">الباحثة الأولى</span></div></div>
+<div class="item"><span class="n">2025</span><div><h4>نموذج تنبؤي لنظام توصية سياحي ذكي</h4><p dir="ltr" style="text-align:right">Journal of Applied Research and Technology</p></div><div class="meta"><span class="chip">باحثة مشاركة</span></div></div>
+<div class="item"><span class="n">2022</span><div><h4>التنبؤ بانتشار الأخبار الزائفة العربية</h4><p dir="ltr" style="text-align:right">Postmodern Openings · Web of Science</p></div><div class="meta"><span class="chip">باحثة مشاركة</span></div></div>
+<div class="item"><span class="n">2021</span><div><h4>تطبيق لاستخلاص بيانات المجلات العلمية</h4><p dir="ltr" style="text-align:right">NGIS 2021 · Workshop Paper</p></div><div class="meta"><span class="chip">باحثة مشاركة</span></div></div>
+<div class="item"><span class="n"></span><div class="meta" style="grid-column:2"><a class="go" href="https://www.researchgate.net/profile/Wahaj-Alkebiri" target="_blank" rel="noopener">ResearchGate <svg><use href="#arr"/></svg></a></div></div>
+</template>
+<template id="t3">
+<div class="item"><span class="n">01</span><div><h4>أتمتة إدخال الإضافي</h4><p>تطبيق يستخلص بيانات الإضافي من جداول الساعات المكتوبة بخط اليد ويحوّلها إلى ملف Excel مرتب، فتنخفض مدة الإدخال بنسبة 70%.</p></div><div class="meta"><span class="chip">Streamlit</span><span class="chip">Python</span><span class="chip">Excel</span><a class="go" href="#" data-p="overtime-agent">زيارة المشروع <svg><use href="#arr"/></svg></a></div></div>
+<div class="soon">مزيد من التطبيقات قريبًا</div>
+</template>
+
 <script>
 (function(){
-var T={ar:{short:'وهج',name:['وهج','الكبيري'],m1:'المشاريع',m2:'عني',m3:'الأبحاث',m4:'تواصل',cv:'السيرة الذاتية',role:'أخصائية عمليات موارد بشرية بشركة آل طاوي للتشييد والبناء<br>ماجستير علوم وهندسة الحاسب · جامعة جدة',lead:'أحلّل بيانات الموارد البشرية وأؤتمت عملياتها اليومية، لتصبح الأرقام أوضح والقرارات أسرع.',hint:'اسحب لتدوير المشاريع · اضغط لفتح المشروع',aboutH:'خبرة تشغيلية بعين تحليلية',aboutP:'أخصائية عمليات موارد بشرية بخبرة ثلاث سنوات، أدير رواتب أكثر من 1,600 موظف، وأبني لوحات Power BI وتحليلات Python تحوّل بيانات الموارد البشرية إلى مؤشرات جاهزة للقرار.',s1:'موظف في مسيّر الرواتب',s2:'أسرع بعد أتمتة إدخال الإضافي',s3:'أبحاث محكّمة منشورة',s4:'سنوات في عمليات الموارد البشرية',resH:'أبحاثي',contactH:'لنتحدث',giant:'وهج الكبيري',
-exp:[['أخصائية عمليات موارد بشرية','شركة آل طاوي للتشييد والبناء','2023 — NOW'],['ماجستير علوم وهندسة الحاسب','جامعة جدة','2025'],['بكالوريوس علوم الحاسب','جامعة بيشة','2019']],
-lead1:'الباحثة الأولى',co:'باحثة مشاركة',papers:['التنبؤ بعدد الأعطال في البرمجيات بالتعلّم العميق','نموذج تنبؤي لنظام توصية سياحي ذكي','التنبؤ بانتشار الأخبار الزائفة العربية','تطبيق لاستخلاص بيانات المجلات العلمية'],
-p:['لوحة معلومات القوى العاملة','لوحة مبيعات متجر Olist','تحليل دوران الموظفين','تحليل عدالة الرواتب','أتمتة إدخال الإضافي'],pc:['القوى العاملة','مبيعات Olist','دوران الموظفين','عدالة الرواتب','أتمتة الإضافي'],avail:'متاحة للفرص الجديدة',playH:'اسحب الكرة وارمها',sheet:'كشف'},
-en:{short:'Wahaj',name:['Wahaj','Alkebiri'],m1:'Projects',m2:'About',m3:'Research',m4:'Contact',cv:'Résumé',role:'HR Operations Specialist at Al-Tawi Construction Company<br>MSc Computer Science &amp; Engineering · University of Jeddah',lead:'I analyse HR data and automate everyday HR processes — so the numbers are clearer and decisions come faster.',hint:'Drag to spin the projects · tap to open one',aboutH:'Operational HR, analytical eye',aboutP:'HR Operations Specialist with three years of experience. I manage payroll for 1,600+ employees and build Power BI dashboards and Python analyses that turn HR data into decision-ready indicators.',s1:'employees on payroll',s2:'faster overtime processing after automation',s3:'peer-reviewed papers',s4:'years in HR operations',resH:'Research',contactH:"Let's talk",giant:'Wahaj Alkebiri',
-exp:[['HR Operations Specialist','Al-Tawi Construction Company','2023 — NOW'],['MSc Computer Science & Engineering','University of Jeddah','2025'],['BSc Computer Science','University of Bisha','2019']],
-lead1:'First author',co:'Co-author',papers:['Predicting the Number of Software Faults using Deep Learning','Machine Learning Predictive Model for an Intelligent Tourism Recommendation System','Multi-scale Machine Learning Prediction of the Spread of Arabic Online Fake News','Web Scraper Application for Extracting Scientific Journals Data'],
-p:['HR Workforce Dashboard','Olist Sales Dashboard','Employee Turnover Analysis','Pay Equity Analysis','Overtime Entry Automation'],pc:['Workforce','Olist Sales','Turnover','Pay Equity','Overtime Automation'],avail:'Open to new opportunities',playH:'Drag a ball and throw it',sheet:'Sheet'}};
-var SUN='<svg viewBox="0 0 120 66" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><g class="rays"><line x1="81.7" y1="56.2" x2="111.2" y2="51.0"/><line x1="79.1" y1="49.0" x2="94.6" y2="40.0"/><line x1="74.1" y1="43.1" x2="93.4" y2="20.2"/><line x1="67.5" y1="39.3" x2="73.7" y2="22.4"/><line x1="60.0" y1="38.0" x2="60.0" y2="8.0"/><line x1="52.5" y1="39.3" x2="46.3" y2="22.4"/><line x1="45.9" y1="43.1" x2="26.6" y2="20.2"/><line x1="40.9" y1="49.0" x2="25.4" y2="40.0"/><line x1="38.3" y1="56.2" x2="8.8" y2="51.0"/></g><path d="M44 60a16 16 0 0 1 32 0"/></svg>';
-var HREF=['workforce-dashboard.html','olist-sales.html','altawi-turnover.html','pay-equity.html','overtime-agent.html'];
-var R1=[['workforce-p1.png',0],['olist-dashboard.png',1],['turnover-p1.png',2],['pay-equity-p1.png',3],['',4],['workforce-p2.png',0],['olist-filtered.png',1],['turnover-p2.png',2],['pay-equity-p2.png',3],['workforce-p3.png',0]];
-var R2=[['pay-equity-p3.png',3],['',4],['workforce-p2.png',0],['olist-dashboard.png',1],['turnover-p2.png',2],['pay-equity-p1.png',3],['workforce-p1.png',0],['olist-filtered.png',1],['turnover-p1.png',2],['workforce-p3.png',0]];
-var PAPERS=[['2024','Engineering, Technology & Applied Science Research',1],['2025','Journal of Applied Research and Technology',0],['2022','Postmodern Openings · Web of Science',0],['2021','NGIS 2021 · Workshop Paper',0]];
-var lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
-var qs=/[?&]lang=(en|ar)/.exec(location.search);if(qs)lang=qs[1];
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var stage=document.getElementById('stage'),rings=[],cards=[];
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function build(){stage.innerHTML='';rings=[];cards=[];var mob=innerWidth<720,w=mob?150:200,h=mob?116:146,gap=8,n=10,R=Math.round((w+gap)*n/(2*Math.PI));
-stage.style.height=(mob?370:500)+'px';
-[R1,R2].forEach(function(row,ri){var ring=document.createElement('div');ring.className='ring';ring.style.cssText='--w:'+w+'px;--h:'+h+'px;--t:'+(ri?(mob?240:320):(mob?110:150))+'px';
-row.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='card';b.dataset.p=c[1];
-b.style.transform='rotateY('+(i*360/n)+'deg) translateZ('+R+'px)';
-b.innerHTML=(c[0]?'<img src="'+c[0]+'" alt="" loading="lazy">':'<div class="art"><b class="sh"></b><span>→</span><b>Excel</b></div>')+'<span class="cap"></span>';
-b.addEventListener('click',function(e){if(dragged)return;open(+b.dataset.p,e.clientX,e.clientY)});ring.appendChild(b);cards.push(b)});
-stage.appendChild(ring);rings.push(ring)});label()}
-function label(){var t=T[lang];cards.forEach(function(b){var p=+b.dataset.p;b.setAttribute('aria-label',t.p[p]);b.querySelector('.cap').textContent=t.pc[p];var sh=b.querySelector('.sh');if(sh)sh.textContent=t.sheet})}
-var rot=0,vel=reduce?0:-.08,dragging=false,dragged=false,lx=0,last=0;
-function tick(){if(!dragging){rot+=vel;vel+=((reduce?0:-.08)-vel)*.02}
-rings[0]&&(rings[0].style.transform='rotateX(-6deg) rotateY('+rot+'deg)');rings[1]&&(rings[1].style.transform='rotateX(-6deg) rotateY('+(-rot*0.8+18)+'deg)');requestAnimationFrame(tick)}
-stage.addEventListener('pointerdown',function(e){dragging=true;dragged=false;lx=e.clientX;last=performance.now();stage.classList.add('drag')});
-addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lx;if(Math.abs(dx)>3)dragged=true;var now=performance.now();vel=dx*.25*(lang==='ar'?1:1);rot+=dx*.25;lx=e.clientX;last=now});
-addEventListener('pointerup',function(){if(!dragging)return;dragging=false;stage.classList.remove('drag');setTimeout(function(){dragged=false},50)});
-function open(p,x,y){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at '+x+'px '+y+'px)';void c.offsetWidth;c.style.transition='clip-path .7s cubic-bezier(.76,0,.24,1)';c.style.clipPath='circle(150% at '+x+'px '+y+'px)';
-setTimeout(function(){location.href=lang==='en'?HREF[p].replace('.html','-en.html'):HREF[p]},620)}
-addEventListener('pageshow',function(){var c=document.getElementById('curtain');c.style.transition='none';c.style.clipPath='circle(0% at 50% 50%)'});
-/* floating cards parallax */
-var fl=document.getElementById('float');
-addEventListener('pointermove',function(e){if(reduce||e.pointerType!=='mouse')return;var r=fl.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width-.5,cy=(e.clientY-r.top)/r.height-.5;
-fl.querySelectorAll('.fc').forEach(function(c,i){var k=(i+1)*6;c.style.transform='translate3d('+(cx*k*2)+'px,'+(cy*k*2)+'px,0) rotateX('+(-cy*10)+'deg) rotateY('+(cx*12)+'deg)'})});
-/* blob eyes */
-var pupils=document.querySelectorAll('.pupil'),blob=document.getElementById('blob');
-addEventListener('pointermove',function(e){pupils.forEach(function(p){var r=p.parentNode.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),a=Math.atan2(dy,dx),d=Math.min(11,Math.hypot(dx,dy)/20);p.style.transform='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d*.6+'px)'})});
-if(!reduce)setInterval(function(){blob.classList.add('blink');setTimeout(function(){blob.classList.remove('blink')},140)},3800);
-function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(lang==='ar'?'وهج الكبيري':'Wahaj Alkebiri')+' | HR Data Analyst';
-document.querySelectorAll('[data-t]').forEach(function(el){el.innerHTML=t[el.getAttribute('data-t')]});
-document.getElementById('name').innerHTML='<span class="w1">'+SUN+t.name[0]+'</span> <span class="hl">'+t.name[1]+'</span>';
-document.getElementById('giant').textContent=t.giant;
-var L=document.getElementById('lang');L.textContent=lang==='ar'?'EN':'ع';L.setAttribute('aria-label',lang==='ar'?'English':'العربية');
-document.getElementById('exp').innerHTML=t.exp.map(function(r){return '<div class="row"><strong>'+esc(r[0])+'<small>'+esc(r[1])+'</small></strong><em>'+r[2]+'</em></div>'}).join('');
-document.getElementById('papers').innerHTML=PAPERS.map(function(r,k){return '<div class="paper"><span class="yr">'+r[0]+'</span><div><strong>'+esc(t.papers[k])+'</strong><small>'+esc(r[1])+'</small><span class="badge'+(r[2]?' lead':'')+'">'+esc(r[2]?t.lead1:t.co)+'</span></div></div>'}).join('');
-label()}
-document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('lang',lang)}catch(e){}render()});
-var rw=innerWidth;addEventListener('resize',function(){if((innerWidth<720)!==(rw<720)){rw=innerWidth;build()}});
-build();render();requestAnimationFrame(tick);
-/* playground */
-(function(){var cv=document.getElementById('pg'),box=document.getElementById('play'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=0,H=0,balls=[],drag=null,started=false,last=0;
-var COLS=['#dff35e','#c4b5f4','#f4a285','#1e3328'];
-function size(){W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-var made=0;function one(i,y){var r=(W<500?22:28)+Math.random()*(W<500?18:26);return{x:r+Math.random()*(W-2*r),y:y,vx:(Math.random()-.5)*2,vy:0,r:r,c:COLS[i%COLS.length],sun:i===3,eyes:i===2,gone:false}}
-function make(){balls=[];var n=W<500?11:16;for(var i=0;i<n;i++)balls.push(one(i,-60-Math.random()*400));made=n}
-function sunDraw(b){cx.save();cx.translate(b.x,b.y+b.r*.18);cx.strokeStyle='#dff35e';cx.lineWidth=b.r*.09;cx.lineCap='round';for(var a=10;a<=170;a+=20){var t=a*Math.PI/180,k=(a/20|0)%2?.5:.75;cx.beginPath();cx.moveTo(Math.cos(t)*b.r*.25,-Math.sin(t)*b.r*.25);cx.lineTo(Math.cos(t)*b.r*k,-Math.sin(t)*b.r*k);cx.stroke()}cx.beginPath();cx.arc(0,0,b.r*.16,Math.PI,0);cx.stroke();cx.restore()}
-function eyes(b){var px=(mx-b.x),py=(my-b.y),d=Math.hypot(px,py)||1,ox=px/d*b.r*.08,oy=py/d*b.r*.08;[-1,1].forEach(function(s){cx.fillStyle='#fff';cx.beginPath();cx.ellipse(b.x+s*b.r*.28,b.y-b.r*.05,b.r*.2,b.r*.15,0,0,7);cx.fill();cx.fillStyle='#1b1b1b';cx.beginPath();cx.arc(b.x+s*b.r*.28+ox,b.y-b.r*.05+oy,b.r*.08,0,7);cx.fill()})}
-var mx=-999,my=-999;
-function step(){var g=.45;balls.forEach(function(b){if(b===drag)return;b.vy+=g;b.vx*=.995;b.x+=b.vx;b.y+=b.vy;
-if(!b.gone){if(b.y>H-b.r){b.y=H-b.r;b.vy*=-.55;b.vx*=.97}if(b.x<b.r){b.x=b.r;b.vx*=-.7}if(b.x>W-b.r){b.x=W-b.r;b.vx*=-.7}}
-var dx=b.x-mx,dy=b.y-my,d=Math.hypot(dx,dy);if(!drag&&d<b.r+40&&d>0){b.vx+=dx/d*.9;b.vy+=dy/d*.9}});
-for(var k=0;k<3;k++)for(var i=0;i<balls.length;i++)for(var j=i+1;j<balls.length;j++){var a=balls[i],c=balls[j];if(a.gone||c.gone)continue;var dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),m=a.r+c.r;if(d<m&&d>0){var nx=dx/d,ny=dy/d,o=(m-d)/2;
-if(a!==drag){a.x-=nx*o;a.y-=ny*o}if(c!==drag){c.x+=nx*o;c.y+=ny*o}var rv=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;if(rv<0){var imp=-rv*.8;if(a!==drag){a.vx-=imp*nx*.5;a.vy-=imp*ny*.5}if(c!==drag){c.vx+=imp*nx*.5;c.vy+=imp*ny*.5}}}}}
-function draw(){cx.clearRect(0,0,W,H);balls=balls.filter(function(b){if(b.gone&&b.y-b.r>H+40){var i=made++;setTimeout(function(){balls.push(one(i,-80))},2600);return false}return true});balls.forEach(function(b){if(b.gone){cx.globalAlpha=Math.max(0,1-(b.y-(H-b.r))/120)}cx.fillStyle=b.gone?'rgba(0,0,0,0)':'rgba(30,51,40,.12)';cx.beginPath();cx.ellipse(b.x,H-4,b.r*.8*(1-Math.min(1,(H-b.y)/600)),4,0,0,7);cx.fill();
-var gr=cx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);gr.addColorStop(0,'rgba(255,255,255,.45)');gr.addColorStop(.4,'rgba(255,255,255,0)');
-cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill();cx.fillStyle=gr;cx.fill();if(b.sun)sunDraw(b);if(b.eyes)eyes(b);cx.globalAlpha=1})}
-function loop(){if(!reduce)step();draw();requestAnimationFrame(loop)}
-function pos(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener('pointerdown',function(e){var p=pos(e);for(var i=balls.length-1;i>=0;i--){var b=balls[i];if(Math.hypot(b.x-p[0],b.y-p[1])<b.r){drag=b;b.vx=b.vy=0;cv.setPointerCapture(e.pointerId);cv.classList.add('grab');e.preventDefault();break}}});
-cv.addEventListener('pointermove',function(e){var p=pos(e);mx=p[0];my=p[1];if(drag){drag.vx=(p[0]-drag.x);drag.vy=(p[1]-drag.y);drag.x=p[0];drag.y=p[1]}});
-cv.addEventListener('pointerup',function(){if(drag){var sp=Math.hypot(drag.vx,drag.vy);drag.vx=Math.max(-30,Math.min(30,drag.vx));drag.vy=Math.max(-30,Math.min(30,drag.vy));if(sp>6){drag.gone=true;drag.vy=Math.max(drag.vy,-8)}}drag=null;cv.classList.remove('grab')});
-cv.addEventListener('pointerleave',function(){mx=my=-999});
-size();make();if(reduce){balls.forEach(function(b){b.y=H-b.r-Math.random()*60})}
-var ob=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;requestAnimationFrame(loop)}},{threshold:.2});ob.observe(box);
-addEventListener('resize',function(){var ow=W;size();if(Math.abs(W-ow)>40)make()});
+var sh=document.getElementById('sheet'),last=null,cur=0;window.__reopen=function(){document.getElementById('sheetT').textContent=window.__title(cur);var l=document.getElementById('list');l.innerHTML='';l.appendChild(window.__tpl(cur))};
+function openS(k,btn){last=btn;sh.className='sheet show f'+k;document.getElementById('sheetT').textContent=window.__title(k);cur=k;
+ var l=document.getElementById('list');l.innerHTML='';l.appendChild(window.__tpl(k));
+ document.body.style.overflow='hidden';requestAnimationFrame(function(){requestAnimationFrame(function(){sh.classList.add('in')})});document.getElementById('close').focus()}
+function closeS(){sh.classList.remove('in');document.body.style.overflow='';setTimeout(function(){sh.classList.remove('show')},450);if(last)last.focus()}
+var folds=document.querySelectorAll('.fold'),hi=0;setInterval(function(){folds.forEach(function(f){f.classList.remove('pulse')});folds[hi%3].classList.add('pulse');hi++},2600);
+document.querySelectorAll('.fold').forEach(function(b){b.addEventListener('click',function(){openS(b.dataset.k,b)})});
+document.getElementById('close').addEventListener('click',closeS);document.getElementById('shade').addEventListener('click',closeS);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('show'))closeS()});
 })();
 
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+(function(){
+var NS='http://www.w3.org/2000/svg',svg=document.getElementById('fg'),gh=document.getElementById('ghosts'),pc=document.getElementById('pieces'),fx=document.getElementById('fx'),sway=document.getElementById('sway');
+var cnt=document.getElementById('cnt'),msg=document.getElementById('msg'),CX=210,CY=150,R=44,N=7,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLS=['#8A1730','#A3BFD9','#8A1730','#1B1A1C','#A3BFD9','#8A1730','#A3BFD9'];
+var slots=[],pieces=[],done=0,drag=null,off=[0,0];
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+for(var i=0;i<N;i++){var a=i*360/N,r=a*Math.PI/180;slots.push({x:CX+R*Math.sin(r),y:CY-R*Math.cos(r),rot:a,petal:true,taken:false})}
+slots.push({x:CX,y:CY,rot:0,petal:false,taken:false});
+slots.forEach(function(s){var g=el('g',{transform:'translate('+s.x+' '+s.y+') rotate('+s.rot+')'},gh);if(s.petal)el('ellipse',{rx:20,ry:34,class:'ghost'},g);else el('circle',{r:19,class:'ghost'},g)});
+function build(){
+ pc.innerHTML='';fx.innerHTML='';pieces=[];done=0;slots.forEach(function(s){s.taken=false});msg.textContent='';upd();
+ var pts=[];
+ function spot(){for(var t=0;t<200;t++){var x=34+Math.random()*352,y=34+Math.random()*232;if(Math.hypot((x-CX)/1.25,y-CY)<112)continue;var ok=true;for(var j=0;j<pts.length;j++)if(Math.hypot(pts[j][0]-x,pts[j][1]-y)<58){ok=false;break}if(ok){pts.push([x,y]);return[x,y]}}var p=[40+Math.random()*340,30+Math.random()*30];pts.push(p);return p}
+ for(var i=0;i<8;i++){var s=spot(),p={petal:i<N,x:s[0],y:s[1],rot:Math.random()*360,placed:false};
+  var g=el('g',{class:'piece'},pc);
+  if(p.petal){el('ellipse',{rx:20,ry:34,fill:COLS[i]},g);el('ellipse',{rx:5,ry:20,cy:-2,fill:'rgba(255,255,255,.18)'},g)}
+  else{el('circle',{r:19,fill:'#FAF7F0',stroke:'#1B1A1C','stroke-width':2.4},g);el('circle',{r:6,fill:'#8A1730'},g)}
+  p.g=g;pieces.push(p);put(p);
+  (function(p,g){g.addEventListener('pointerdown',function(e){if(p.placed)return;drag=p;var q=pt(e);off=[p.x-q[0],p.y-q[1]];g.classList.add('drag');pc.appendChild(g);g.setPointerCapture(e.pointerId);e.preventDefault()});
+   g.addEventListener('pointermove',function(e){if(drag!==p)return;var q=pt(e);p.x=Math.max(14,Math.min(406,q[0]+off[0]));p.y=Math.max(14,Math.min(286,q[1]+off[1]));put(p)});
+   g.addEventListener('pointerup',function(){if(drag!==p)return;drag=null;g.classList.remove('drag');snap(p)});
+   g.addEventListener('pointercancel',function(){drag=null;g.classList.remove('drag')})})(p,g)}
+}
+function pt(e){var m=svg.getScreenCTM().inverse(),q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(m);return[q.x,q.y]}
+function put(p){p.g.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.rot.toFixed(1)+')')}
+function snap(p){var best=null,bd=40;slots.forEach(function(s){if(s.taken||s.petal!==p.petal)return;var d=Math.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;best=s}});
+ if(!best)return;best.taken=true;p.placed=true;p.g.classList.add('placed');
+ var x0=p.x,y0=p.y,r0=((p.rot%360)+360)%360,r1=best.rot;if(r1-r0>180)r1-=360;if(r0-r1>180)r1+=360;var t0=performance.now();
+ (function an(t){var k=Math.min(1,(t-t0)/(reduce?1:260)),e=1-Math.pow(1-k,3);p.x=x0+(best.x-x0)*e;p.y=y0+(best.y-y0)*e;p.rot=r0+(r1-r0)*e;put(p);if(k<1)requestAnimationFrame(an);else{done++;upd();if(done===8)win()}})(t0)}
+function upd(){cnt.textContent=done+' / 8'}
+function win(){msg.textContent=window.__L().win;
+ if(!reduce){sway.style.transformOrigin=CX+'px '+CY+'px';sway.animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.16) rotate(12deg)'},{transform:'scale(1) rotate(0)'}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'});
+ for(var i=0;i<26;i++){(function(i){var a=Math.random()*Math.PI*2,d=110+Math.random()*90,e=el('ellipse',{rx:5+Math.random()*4,ry:9+Math.random()*6,fill:COLS[i%COLS.length],cx:CX,cy:CY},fx);
+  e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) rotate('+(Math.random()*540)+'deg)',opacity:0}],{duration:1300+Math.random()*700,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'})})(i)}}}
+document.getElementById('again').addEventListener('click',build);
+build();
+})();
+</script>
+<script>
+(function(){
+var A={}, root=document.documentElement;
+var EN={
+ title:'Wahaj Alkebiri | HR Data Analyst',
+ tag:'Open to new opportunities',hello:"Hello, I'm",
+ titleH:'Behind every number, a <span>story</span>',
+ f1:'Job title',v1:'HR Operations Specialist',f2:'Employer',v2:'Al-Tawi Construction Company',f3:'Specialization',v3:'Computer Science & Engineering',f4:'Education',v4h:'MSc Computer Science & Engineering<br>University of Jeddah',
+ lead:'I analyse HR data and automate everyday HR processes, so the numbers are clearer and decisions come faster.',
+ n1:'years of experience',n2:'employees on payroll',n3:'published papers',cv:'Résumé',ct:'Contact me',
+ tab1:'Data analysis projects',tab2:'My research',tab3:'My apps',
+ cap1:'Power BI dashboards and HR analytics',cap2:'Peer-reviewed research in machine and deep learning',cap3:'Apps I have worked on',
+ h2p:'Rebuild the flower',sub:'Its petals are scattered. Drag each one back into place.',again:'Scatter again',
+ h2c:"Let's talk",close:'Close',foot:'© 2026 Wahaj Alkebiri',
+ win:'The flower is complete. Thank you for stopping by.',fg:'Flower puzzle game',aria:'العربية',btn:'عربي',
+ t1:[['01','Workforce Dashboard','A Power BI dashboard for workforce indicators: absence, overtime and deductions.',['Power BI','DAX'],'workforce-dashboard'],
+     ['02','Olist Sales Dashboard','Sales, categories and regions analysis for an online store.',['Power BI','E-commerce'],'olist-sales'],
+     ['03','Employee Turnover Analysis','Measuring turnover rates and extracting their drivers and indicators.',['Python','Power BI'],'altawi-turnover'],
+     ['04','Pay Equity Analysis','Breaking the pay gap across 420 employees into the effect of job distribution and an unexplained gap.',['Power BI'],'pay-equity']],
+ t2:[['2024','Predicting software defect counts with deep learning','Engineering, Technology & Applied Science Research','First author',1],
+     ['2025','A predictive model for an intelligent tourism recommendation system','Journal of Applied Research and Technology','Co-author'],
+     ['2022','Predicting the spread of Arabic fake news','Postmodern Openings · Web of Science','Co-author'],
+     ['2021','An application for extracting data from scientific journals','NGIS 2021 · Workshop Paper','Co-author']],
+ t3h:'<div class="item"><span class="n">01</span><div><h4>Overtime Entry Automation</h4><p>An app that extracts overtime data from handwritten timesheets and turns it into a tidy Excel file, cutting entry time by 70%.</p></div><div class="meta"><span class="chip">Streamlit</span><span class="chip">Python</span><span class="chip">Excel</span><a class="go" href="#" data-p="overtime-agent">Visit project <svg><use href="#arr"/></svg></a></div></div><div class="soon">More apps coming soon</div>',
+ visit:'Visit project'
+};
+function esc(x){return x}
+function tplEN(k){
+ var h='';
+ if(k==1)EN.t1.forEach(function(r){h+='<div class="item"><span class="n">'+r[0]+'</span><div><h4>'+r[1]+'</h4><p>'+r[2]+'</p></div><div class="meta">'+r[3].map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'<a class="go" href="#" data-p="'+r[4]+'">Visit project <svg><use href="#arr"/></svg></a></div></div>'});
+ if(k==2){EN.t2.forEach(function(r){h+='<div class="item"><span class="n">'+r[0]+'</span><div><h4>'+r[1]+'</h4><p dir="ltr">'+r[2].replace('&','&amp;')+'</p></div><div class="meta"><span class="chip'+(r[4]?' lead':'')+'">'+r[3]+'</span></div></div>'});
+  h+='<div class="item"><span class="n"></span><div class="meta" style="grid-column:2"><a class="go" href="https://www.researchgate.net/profile/Wahaj-Alkebiri" target="_blank" rel="noopener">ResearchGate <svg><use href="#arr"/></svg></a></div></div>'}
+ if(k==3)h=EN.t3h;
+ return h}
+// snapshot Arabic
+document.querySelectorAll('[data-i]').forEach(function(e){A[e.dataset.i]=e.textContent});
+document.querySelectorAll('[data-h]').forEach(function(e){A[e.dataset.h+'H']=e.innerHTML});
+A.title=document.title;A.win='اكتملت الوردة. شكرًا لأنك توقفت هنا.';
+var AT={};[1,2,3].forEach(function(k){AT[k]=document.getElementById('t'+k).innerHTML});
+var ST={1:A.tab1,2:A.tab2,3:A.tab3};
+var lang='ar';
+try{var s=localStorage.getItem('lang');if(s==='en'||s==='ar')lang=s}catch(e){}
+var qp=location.search.match(/lang=(en|ar)/);if(qp)lang=qp[1];
+function D(){return lang==='en'?EN:A}
+window.__L=function(){return D()};
+window.__lang=function(){return lang};
+window.__tpl=function(k){var t=document.createElement('template');t.innerHTML=lang==='en'?tplEN(k):AT[k];
+ t.content.querySelectorAll('[data-p]').forEach(function(a){a.href=a.dataset.p+(lang==='en'?'-en':'')+'.html';a.removeAttribute('target')});return t.content};
+window.__title=function(k){return lang==='en'?EN['tab'+k]:A['tab'+k]};
+var SUN=document.getElementById('sunsrc');
+function name(){var n=document.getElementById('name');
+ n.innerHTML=lang==='en'?'Wa<span class="heh">h'+SUN.innerHTML+'</span>aj<em>Alkebiri</em>':'و<span class="heh">ه'+SUN.innerHTML+'</span>ج<em>الكبيري</em>'}
+function apply(){
+ var d=D();root.lang=lang;root.dir=lang==='en'?'ltr':'rtl';document.title=d.title;
+ document.querySelectorAll('[data-i]').forEach(function(e){var k=e.dataset.i;if(d[k]!=null)e.textContent=d[k]});
+ var t=document.querySelector('[data-h=title]');t.innerHTML=lang==='en'?EN.titleH:A.titleH;
+ var v=document.querySelector('[data-h=v4]');v.innerHTML=lang==='en'?EN.v4h:A.v4H;
+ name();
+ var b=document.getElementById('lang');b.textContent=lang==='en'?'عربي':'EN';b.setAttribute('aria-label',lang==='en'?'العربية':'English');
+ document.getElementById('fg').setAttribute('aria-label',d.fg||'لعبة ترتيب بتلات وردة');
+ document.getElementById('close').setAttribute('aria-label',d.close);
+ var sh=document.getElementById('sheet');if(sh.classList.contains('show')&&window.__reopen)window.__reopen();
+ var m=document.getElementById('msg');if(m.textContent)m.textContent=d.win;
+}
+document.getElementById('lang').addEventListener('click',function(){
+ lang=lang==='en'?'ar':'en';try{localStorage.setItem('lang',lang)}catch(e){}apply()});
+// keep A.titleH from the DOM before first apply
+A.titleH=document.querySelector('[data-h=title]').innerHTML;A.v4H=A['v4H'];
+apply();
 })();
 </script>
 </body>
